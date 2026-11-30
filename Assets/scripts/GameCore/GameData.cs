@@ -28,6 +28,7 @@ public class GameData
     [SerializeField] private Vector3 SpawnPoints;
     [SerializeField] private bool boss1Defeted;
     [SerializeField] private bool questGiven,questCompleted,canBrakeWalls;
+    [SerializeField] private bool boss1D,boss2D,boss3D;
 
 
     public GameData()
@@ -44,6 +45,23 @@ public class GameData
         Sceneloc = "Zona1";
         SpawnPoints = new Vector3(-7.7f,-6.9f,0f);
     }
+
+    public bool Boss1D
+    {
+        get { return this.boss1D; }
+        set { boss1D = value; }
+    }
+    public bool Boss2D
+    {
+        get { return this.boss2D; }
+        set { boss2D = value; }
+    }
+    public bool Boss3D
+    {
+        get { return this.boss3D; }
+        set { boss3D = value; }
+    }
+
 
     public bool IsBoss1Defeted
     {

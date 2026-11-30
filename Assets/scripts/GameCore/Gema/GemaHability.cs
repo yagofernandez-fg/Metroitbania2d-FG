@@ -28,6 +28,11 @@ public class GemaHability : MonoBehaviour
             case GemaType.DOBLE_JUMP:
                 if(GameManager.instance.gameData.MaxJump >1) Destroy(gameObject);
                 break;
+            case GemaType.FIREBALL:
+                break;
+            case GemaType.REGADERA:
+                if(GameManager.instance.gameData.IsQuestCompleted) Destroy(gameObject);
+                break;
             default:
                 Debug.Log("Not TypeGema Assigned or not defined");
                 return;

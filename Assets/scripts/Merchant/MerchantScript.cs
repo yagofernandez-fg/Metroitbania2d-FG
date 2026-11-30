@@ -65,7 +65,9 @@ public class MerchantScript : MonoBehaviour
         {
             GameManager.instance.gameData.Currency -= damegeCost;
             GameManager.instance.gameData.Dmg += 1;
-            
+
+            GameObject.Find("LvlManager").GetComponent<LvlManager>().UpdateCurrencyCount();
+
             StartCoroutine(Flash(attackPanel,flashGoodColor));
             UpdateUI();
         }
@@ -89,7 +91,9 @@ public class MerchantScript : MonoBehaviour
             GameManager.instance.gameData.Currency -= defenceCost;
             GameManager.instance.gameData.MaxLife += 3;
             GameManager.instance.gameData.Life += 3;
-            
+
+            GameObject.Find("LvlManager").GetComponent<LvlManager>().UpdateCurrencyCount();
+
             StartCoroutine(Flash(DefencePanel,flashGoodColor));
             UpdateUI();
         }
@@ -116,6 +120,11 @@ public class MerchantScript : MonoBehaviour
         else
         {
             questCompletetMensage();
+        }
+        if (!Islocked)
+        {
+            DefenceLock.SetActive(false);
+            attackLock.SetActive(false);
         }
     }
     
@@ -223,7 +232,17 @@ public class MerchantScript : MonoBehaviour
     {
         conversacionPanel.SetActive(false);
         pjController.CanMove(false);
-        canInteractue = false;
+        if (GameManager.instance.gameData.IsQuestCompleted)
+        {
+            Islocked = false;
+            UpdateUI();
+            merchantCamvas.SetActive(true);
+            pjController.CanMove(false);
+        }
+        else
+        {
+            canInteractue = false;
+        }
     }
     
     
