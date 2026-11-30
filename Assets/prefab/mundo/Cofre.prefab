@@ -86,7 +86,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5272180192894097164, guid: 4a3b96f5ad30f6f4eb862e8d3762d894, type: 3}
       propertyPath: totalCurrency
-      value: 5
+      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

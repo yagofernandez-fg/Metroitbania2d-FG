@@ -17,7 +17,6 @@ public class ParticleController : MonoBehaviour
     private void Start()
     {
         PjRb = transform.parent.GetComponent<Rigidbody2D>();
-        print(PjRb == null);
     }
 
     private void Update()

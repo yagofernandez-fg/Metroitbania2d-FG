@@ -6,6 +6,7 @@ enum GemaType
 {
     DOBLE_JUMP,
     FIREBALL,
+    REGADERA
 }
 
 public class GemaHability : MonoBehaviour
@@ -46,6 +47,11 @@ public class GemaHability : MonoBehaviour
                     psGet.Play();
                     break;
                 case GemaType.FIREBALL:
+                    break;
+                case GemaType.REGADERA:
+                    GameManager.instance.gameData.IsQuestCompleted = true;
+                    psGet.gameObject.SetActive(true);
+                    psGet.Play();
                     break;
                 default:
                     Debug.Log("GemaHability Triggered but not set or ucknown");

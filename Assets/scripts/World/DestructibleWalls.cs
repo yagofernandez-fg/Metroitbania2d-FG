@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class DestructibleWalls : MonoBehaviour
 {
-    [SerializeField]private int health;
     [SerializeField] private GameObject BitsCon;
     private ParticleSystem particleSystem;
 
@@ -12,19 +11,14 @@ public class DestructibleWalls : MonoBehaviour
     {
         particleSystem = transform.GetChild(0).GetComponent<ParticleSystem>();
     }
-
-    void Update()
-    {
-        
-    }
+    
     private void OnTriggerEnter2D(Collider2D collision)
     { 
         if (collision.gameObject.CompareTag("Weapon"))
         {
-            health--;
             particleSystem.Play();
             StartCoroutine(ShackeWall());
-            if (health <= 0)
+            if (GameManager.instance.gameData.CanBrakeWalls)
             {
                 BitsCon.transform.SetParent(null);
                 BitsCon.SetActive(true);

@@ -27,6 +27,7 @@ public class GameData
     [SerializeField] private string Sceneloc; 
     [SerializeField] private Vector3 SpawnPoints;
     [SerializeField] private bool boss1Defeted;
+    [SerializeField] private bool questGiven,questCompleted,canBrakeWalls;
 
 
     public GameData()
@@ -48,6 +49,24 @@ public class GameData
     {
         get { return boss1Defeted; }
         set { boss1Defeted = value; }
+    }
+
+    public bool CanBrakeWalls
+    {
+        get { return canBrakeWalls; }
+        set { canBrakeWalls = value; }
+    }
+    
+    public bool IsQuestGiven
+    {
+        get { return questGiven; }
+        set { questGiven = value; }
+    }
+
+    public bool IsQuestCompleted
+    {
+        get { return questCompleted; }
+        set { questCompleted = value; }
     }
 
     public int MaxPotions
