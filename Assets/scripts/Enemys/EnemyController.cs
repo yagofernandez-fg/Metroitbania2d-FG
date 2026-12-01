@@ -78,7 +78,7 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    protected void OnTriggerEnter2D(Collider2D other)
     {
         if (other.tag == "Player")
         {
@@ -87,7 +87,7 @@ public class EnemyController : MonoBehaviour
         
     }
 
-    private void ChasePlayer()
+    protected virtual void ChasePlayer()
     {
         if (IsDead || IsKnockback) return;
         anim.SetBool("run", true);

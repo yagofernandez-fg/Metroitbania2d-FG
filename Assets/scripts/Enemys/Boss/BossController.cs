@@ -38,7 +38,7 @@ public class BossController : EnemyController
     private CapsuleCollider2D col;
     private SpriteRenderer spriteRenderer;
     private bool IsRolling = false;
-    public static Action<bool> OnBossDefeated;
+    public static Action OnBossDefeated;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,7 +46,15 @@ public class BossController : EnemyController
         base.Start();
         spriteRenderer = transform.GetChild(0).GetComponent<SpriteRenderer>();
         col = GetComponent<CapsuleCollider2D>();
-        StartBoss.OnCombatStart += OnCombatStart;
+        StartBoss2.OnCombatStart += OnCombatStart;
+        if (GameManager.instance.gameData.Boss2D)
+        {
+            Destroy(gameObject);
+        }
+    }
+    private void Update()
+    {
+        
     }
 
     private void OnCombatStart()
@@ -161,8 +169,10 @@ public class BossController : EnemyController
 
     private void Dead()
     {
+        RoarParticule.Stop();
         StopAllCoroutines();
-        OnBossDefeated?.Invoke(true);
+        OnBossDefeated?.Invoke();
+        GameManager.instance.gameData.Boss2D = true;
         hitSprite.SetActive(false);
     }
     IEnumerator spikes()
@@ -286,6 +296,10 @@ public class BossController : EnemyController
 
     private void OnDisable()
     {
-        StartBoss.OnCombatStart-= OnCombatStart;
+        StartBoss2.OnCombatStart-= OnCombatStart;
+    }
+    private void OnDestroy()
+    {
+        StartBoss2.OnCombatStart -= OnCombatStart;
     }
 }

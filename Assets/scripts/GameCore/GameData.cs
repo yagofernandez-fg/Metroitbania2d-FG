@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
 
@@ -29,6 +30,7 @@ public class GameData
     [SerializeField] private bool boss1Defeted;
     [SerializeField] private bool questGiven,questCompleted,canBrakeWalls;
     [SerializeField] private bool boss1D,boss2D,boss3D;
+    [SerializeField] private bool isLampColected;
 
 
     public GameData()
@@ -44,6 +46,11 @@ public class GameData
         this.currency = 0;
         Sceneloc = "Zona1";
         SpawnPoints = new Vector3(-7.7f,-6.9f,0f);
+    }
+    public bool IsLampColected
+    {
+        get { return isLampColected; }
+        set { isLampColected = value; }
     }
 
     public bool Boss1D

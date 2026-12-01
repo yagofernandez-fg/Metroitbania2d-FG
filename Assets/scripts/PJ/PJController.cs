@@ -28,7 +28,9 @@ public class PJController : MonoBehaviour
     [SerializeField] private GameObject MagicPrefab;
     [SerializeField] private float ManaMagicCost=1;
     [SerializeField] private ParticleSystem healParticules;
-    
+
+    [SerializeField] private GameObject LanternPrefab;
+
     private LvlManager lvlManager;
 
     private float TimerPas = 10;
@@ -45,6 +47,12 @@ public class PJController : MonoBehaviour
         NormalGravity = rb.gravityScale;
         
         lvlManager = GameObject.Find("LvlManager").GetComponent<LvlManager>();
+
+        if (GameManager.instance.gameData.IsLampColected)
+        {
+            GameObject lantern = Instantiate(LanternPrefab, transform.position + Vector3.up * 2, Quaternion.identity);
+            lantern.GetComponent<Lantern>().PJ = this.gameObject;
+        }
     }
 
     // Update is called once per frame

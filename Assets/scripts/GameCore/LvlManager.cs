@@ -50,6 +50,21 @@ public class LvlManager : MonoBehaviour
         UpdateCurrencyCount();
     }
 
+
+    private void Update()
+    {
+        if (GameManager.instance.gameData.Mana < GameManager.instance.gameData.MaxMana)
+        {
+            GameManager.instance.gameData.Mana += 0.25f * Time.deltaTime;
+            GameManager.instance.gameData.Mana = Mathf.Min(
+                GameManager.instance.gameData.Mana,
+                GameManager.instance.gameData.MaxMana
+            );
+
+            UpdateManaBar();
+        }
+    }
+
     public void UpdateLifeBar()
     {
         //LifeBar.fillAmount = GameManager.instance.gameData.Life/GameManager.instance.gameData.MaxLife;
