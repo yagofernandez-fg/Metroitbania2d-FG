@@ -124,11 +124,7 @@ public class EnemyController : MonoBehaviour
         Life -= damage;
         if (Life <= 0)
         {
-            anim.SetTrigger("Die");
-            IsDead = true;
-            rb.bodyType = RigidbodyType2D.Static;
-            collider.enabled = false;
-            spawnCurrency();
+            Die();
         }
         else
         {
@@ -136,6 +132,14 @@ public class EnemyController : MonoBehaviour
         }
         
         print("hit moster de "+ damage + " damage; le ha dejado a " + Life);
+    }
+    protected void Die()
+    {
+        anim.SetTrigger("Die");
+        IsDead = true;
+        rb.bodyType = RigidbodyType2D.Static;
+        collider.enabled = false;
+        spawnCurrency();
     }
 
     protected void Attack()

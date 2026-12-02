@@ -233,10 +233,26 @@ public class rayoLaserBoss : EnemyController
         Saing.SetActive(false);
     }
 
-    
+    public override void GetDamage(float damage)
+    {
+        if (IsDead) return;
+        Life -= damage;
+        if (this.Life <= 0)
+        {
+            IsDead = true;
+            ChangeState(RayoBossState.DEAD);
+            anim.SetBool("Dead", true);
+            Destroy(this.gameObject, 2f);
+        }
+        else
+        {
+            anim.SetTrigger("hit");
+        }
+    }
+
     private void newAttack()
     {
-        RayoBossState[] ataques = { RayoBossState.ONESIDE, RayoBossState.BOTHSIDES, RayoBossState.DAWNLASER, RayoBossState.CANSADO };
+        RayoBossState[] ataques = { RayoBossState.ONESIDE, RayoBossState.BOTHSIDES, RayoBossState.DAWNLASER, RayoBossState.CANSADO,RayoBossState.LASERINFERN };
         ChangeState(ataques[Random.Range(0, ataques.Length)]);
     }
     private void LoockTo(Transform target)

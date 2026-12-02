@@ -3780,19 +3780,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
       propertyPath: gameData.maxJump
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
       propertyPath: gameData.questGiven
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
       propertyPath: gameData.canBrakeWalls
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
       propertyPath: gameData.questCompleted
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
