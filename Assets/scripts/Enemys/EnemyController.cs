@@ -18,7 +18,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] protected float KnockbackForce;
     protected float TimerPas;
     protected bool attacking;
-    protected Animator anim;
+    [SerializeField]protected Animator anim;
     protected Transform PlayerTransform;
     protected bool CanChase = false;
     protected Rigidbody2D rb;
@@ -78,7 +78,7 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    protected void OnTriggerEnter2D(Collider2D other)
+    protected virtual void OnTriggerEnter2D(Collider2D other)
     {
         if (other.tag == "Player")
         {

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using static Unity.U2D.Physics.PhysicsShape;
 using Random = UnityEngine.Random;
@@ -59,7 +60,7 @@ public class BossController : EnemyController
 
     private void OnCombatStart()
     {
-        ChangeState(BossEstate.IDLE);
+        ChangeState(BossEstate.ROAR);
     }
 
     private void ChangeState(BossEstate newBossEstate)
@@ -249,24 +250,33 @@ public class BossController : EnemyController
         }
     }
 
-    private void OnCollisionStay2D(Collision2D other)
-    {
-        if (!IsRolling) return;
-        if (!other.gameObject.CompareTag("ground")) return;
+    // private void OnCollisionStay2D(Collision2D other)
+    // {
+    //     if (!IsRolling) return;
+    //     if (!other.gameObject.CompareTag("ground")) return;
+    //
+    //     foreach (ContactPoint2D contact in other.contacts)
+    //     {
+    //         
+    //         if (Mathf.Abs(contact.normal.x) > 0.9f)
+    //         {
+    //             IsRolling = false;
+    //             break;
+    //         }
+    //     }
+    //     //if (Mathf.Abs(other.contacts[0].normal.x) > 0.9f) esto no va tengo que preguntalo
+    //     //{
+    //     //    IsRolling = false;
+    //     //}
+    // }
 
-        foreach (ContactPoint2D contact in other.contacts)
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        base.OnTriggerEnter2D(other);
+        if (other.gameObject.tag == "Muro")
         {
-            
-            if (Mathf.Abs(contact.normal.x) > 0.9f)
-            {
-                IsRolling = false;
-                break;
-            }
+            IsRolling = false;
         }
-        //if (Mathf.Abs(other.contacts[0].normal.x) > 0.9f) esto no va tengo que preguntalo
-        //{
-        //    IsRolling = false;
-        //}
     }
 
     public override void GetDamage(float damage)
