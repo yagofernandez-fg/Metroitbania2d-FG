@@ -31,6 +31,7 @@ public class GameData
     [SerializeField] private bool questGiven,questCompleted,canBrakeWalls;
     [SerializeField] private bool boss1D,boss2D,boss3D;
     [SerializeField] private bool isLampColected;
+    [SerializeField] private bool canCastMagic;
 
 
     public GameData()
@@ -38,15 +39,22 @@ public class GameData
         this.life = 10;
         this.maxLife = 10;
         Isdeath = false;
-        this.potionCount = 0;
+        this.potionCount = 3;
+        this.maxPotions = 3;
         this.mana = 5;
         this.maxMana = 5;
         this.maxJump = 1;
         this.dmg = 2;
         this.currency = 0;
-        Sceneloc = "Zona1";
-        SpawnPoints = new Vector3(-7.7f,-6.9f,0f);
+        Sceneloc = "StartLvl";
     }
+
+    public bool CanCastMagic
+    {
+        get { return canCastMagic; }
+        set { canCastMagic = value; }
+    }
+
     public bool IsLampColected
     {
         get { return isLampColected; }

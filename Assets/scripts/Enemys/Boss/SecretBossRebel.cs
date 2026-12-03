@@ -5,7 +5,6 @@ using UnityEngine.Rendering.Universal;
 public class SecretBossRebel : RebelSecret
 {
     [SerializeField] private Light2D[] lights;
-    [SerializeField] private Animator animator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -28,7 +27,7 @@ public class SecretBossRebel : RebelSecret
             if (!GameManager.instance.gameData.Boss1D)
             {
                 // bloquer camino asta derrotar al boss
-                animator.SetTrigger("Derrumbe");
+                //animator.SetTrigger("Derrumbe"); Al final no me da tiempo este boss
             }
         }
     }
@@ -52,9 +51,9 @@ public class SecretBossRebel : RebelSecret
             yield return new WaitForSeconds(0.5f);
         }   
     }
-    private void bossDefited()
-    {
-        animator.SetTrigger("Explotar");
-    }
+    //private void bossDefited()
+    //{
+    //    animator.SetTrigger("Explotar");
+    //}
 
 }

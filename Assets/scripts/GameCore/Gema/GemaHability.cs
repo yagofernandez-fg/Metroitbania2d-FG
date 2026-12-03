@@ -30,6 +30,7 @@ public class GemaHability : MonoBehaviour
                 if(GameManager.instance.gameData.MaxJump >1) Destroy(gameObject);
                 break;
             case GemaType.FIREBALL:
+                if(GameManager.instance.gameData.CanCastMagic) Destroy(gameObject);
                 break;
             case GemaType.REGADERA:
                 if(GameManager.instance.gameData.IsQuestCompleted) Destroy(gameObject);
@@ -39,7 +40,6 @@ public class GemaHability : MonoBehaviour
                 break;
             default:
                 Debug.Log("Not TypeGema Assigned or not defined");
-                return;
                 break;
         }
     }
@@ -56,6 +56,9 @@ public class GemaHability : MonoBehaviour
                     psGet.Play();
                     break;
                 case GemaType.FIREBALL:
+                    GameManager.instance.gameData.CanCastMagic = true;
+                    psGet.gameObject.SetActive(true);
+                    psGet.Play();
                     break;
                 case GemaType.REGADERA:
                     GameManager.instance.gameData.IsQuestCompleted = true;
@@ -69,7 +72,6 @@ public class GemaHability : MonoBehaviour
                     break;
                 default:
                     Debug.Log("GemaHability Triggered but not set or ucknown");
-                    return;
                     break;
             }
             Time.timeScale = 0;

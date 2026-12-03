@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static Unity.Burst.Intrinsics.X86.Avx;
 
 public class MerchantScript : MonoBehaviour
 {
@@ -20,6 +21,8 @@ public class MerchantScript : MonoBehaviour
     
     [SerializeField] private TextMeshProUGUI textoQuest;
     [SerializeField] private string questText,questGetedText,questCompleted;
+
+    private bool PrimeraVez = false;
     private void Start()
     {
         print(Islocked);
@@ -212,6 +215,7 @@ public class MerchantScript : MonoBehaviour
         }
         else
         {
+            PrimeraVez = true;
             GameManager.instance.gameData.IsQuestGiven = true;
             //texto de quest
             textoQuest.text = questText;
@@ -242,6 +246,12 @@ public class MerchantScript : MonoBehaviour
         else
         {
             canInteractue = false;
+            if (PrimeraVez)
+            {
+                PrimeraVez = false;
+                String tmp = "Has desbloqueado el ataque Fuerte, ahora puedes romper paredes";
+                GameObject.Find("LvlManager").GetComponent<LvlManager>().SowMensage(tmp);
+            }
         }
     }
     

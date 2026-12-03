@@ -92648,6 +92648,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 800917389}
   m_CullTransparentMesh: 1
+--- !u!1001 &801409419
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1345448896085939217, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_Name
+      value: TX Village Props_144
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.9140525
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -13.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8581051281212454183, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9d67004e718893f4a9f19967f15de44e, type: 3}
 --- !u!1 &819304558
 GameObject:
   m_ObjectHideFlags: 0
@@ -95785,7 +95842,7 @@ Tilemap:
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
-  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Origin: {x: -4, y: -26, z: 0}
   m_Size: {x: 26, y: 26, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
@@ -103177,6 +103234,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2592759303093984606, guid: 88f160b44ad4258449f3d3a567a30474, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1402440960}
+    - target: {fileID: 2592759303093984606, guid: 88f160b44ad4258449f3d3a567a30474, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: MessageButton
+      objectReference: {fileID: 0}
     - target: {fileID: 6352258536366447086, guid: 88f160b44ad4258449f3d3a567a30474, type: 3}
       propertyPath: m_Name
       value: UI
@@ -103480,3 +103545,4 @@ SceneRoots:
   - {fileID: 1892311944}
   - {fileID: 1874726813}
   - {fileID: 1093955842}
+  - {fileID: 801409419}

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class LvlManager : MonoBehaviour
@@ -13,7 +14,7 @@ public class LvlManager : MonoBehaviour
     
     [SerializeField] private Transform[] SpawnPoints;
     
-    [SerializeField] private GameObject MessagePanel,gameOverPaner;
+    [SerializeField] private GameObject MessagePanel,gameOverPaner,winPanel;
 
     [SerializeField] private GameObject BarLife,BarMana;
 
@@ -109,6 +110,35 @@ public class LvlManager : MonoBehaviour
     {
         Time.timeScale = 1;
         MessagePanel.SetActive(false);
+    }
+
+    public void winGame()
+    {
+        Time.timeScale = 0;
+        winPanel.SetActive(true);
+    }
+    public void MainMenuButton()
+    {
+        Time.timeScale = 1;
+        SceneController.instance.NextZone("MainMenu");
+    }
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1;
+        GameManager.instance.LoadData();
+
+        GameManager.instance.IsFromLoad = true;
+        SceneController.instance.NextZone(SceneManager.GetActiveScene().name);
+    }
+
+    public void gameOver()
+    {
+        gameOverPaner.SetActive(true);
     }
 
 

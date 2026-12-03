@@ -11,10 +11,10 @@ public class DestructibleWalls : MonoBehaviour
     {
         particleSystem = transform.GetChild(0).GetComponent<ParticleSystem>();
     }
-    
+
     private void OnTriggerEnter2D(Collider2D collision)
-    { 
-        if (collision.gameObject.CompareTag("Weapon"))
+    {
+        if (collision.gameObject.CompareTag("HardWeapon"))
         {
             particleSystem.Play();
             StartCoroutine(ShackeWall());
@@ -25,6 +25,11 @@ public class DestructibleWalls : MonoBehaviour
                 AddForcesToRocs();
                 Destroy(gameObject);
             }
+        }
+        else if (collision.gameObject.CompareTag("Weapon"))
+        {
+            particleSystem.Play();
+            StartCoroutine(ShackeWall());
         }
     }
 

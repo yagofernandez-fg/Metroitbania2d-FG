@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7605059346761076449}
   - component: {fileID: 8146279735677607363}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite Light 2D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -75,8 +75,8 @@ MonoBehaviour:
     serializedVersion: 0
     m_Bits: 1
   m_LocalBounds:
-    m_Center: {x: -0.17045021, y: 0.011550009, z: 0}
-    m_Extent: {x: 4.25175, y: 0.73015, z: 0}
+    m_Center: {x: -0.022899985, y: 0.021649987, z: 0}
+    m_Extent: {x: 2.2073998, y: 0.60535, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -87,10 +87,10 @@ MonoBehaviour:
   m_ShapeLightFalloffSize: 0.5
   m_ShapeLightFalloffOffset: {x: 0, y: 0}
   m_ShapePath:
-  - {x: -3.9013488, y: -0.21777584, z: 0}
-  - {x: 3.5812685, y: -0.09212818, z: 0}
-  - {x: 3.5310013, y: 0.22594747, z: 0}
-  - {x: -3.922086, y: 0.24139927, z: 0}
+  - {x: -1.7024767, y: -0.08271491, z: 0}
+  - {x: 1.6849239, y: -0.03665807, z: 0}
+  - {x: 1.6807262, y: 0.07795255, z: 0}
+  - {x: -1.729771, y: 0.12674296, z: 0}
   references:
     version: 2
     RefIds:
@@ -128,7 +128,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1653494315167745348}
-  m_Layer: 0
+  - component: {fileID: 1186818408989021052}
+  - component: {fileID: 6811422714577383029}
+  m_Layer: 6
   m_Name: RayoLaser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -151,6 +153,65 @@ Transform:
   - {fileID: 7490090093220322901}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -15}
+--- !u!61 &1186818408989021052
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7920825192897323016}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -3.2071035, y: 0.014333062}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 7.414206, y: 0.23311962}
+  m_EdgeRadius: 0
+--- !u!114 &6811422714577383029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7920825192897323016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e775f57a7475f3e47aa01200a57da6a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Laser
+  damage: 2
 --- !u!1001 &6632095710557655390
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -160,8 +221,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 1653494315167745348}
     m_Modifications:
     - target: {fileID: 4322271092413533963, guid: 07cfb000b1642ea47ac8c7a4311d2c65, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4322271092413533963, guid: 07cfb000b1642ea47ac8c7a4311d2c65, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4322271092413533963, guid: 07cfb000b1642ea47ac8c7a4311d2c65, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4
+      value: -4.75
       objectReference: {fileID: 0}
     - target: {fileID: 4322271092413533963, guid: 07cfb000b1642ea47ac8c7a4311d2c65, type: 3}
       propertyPath: m_LocalPosition.y
@@ -202,6 +271,10 @@ PrefabInstance:
     - target: {fileID: 6642479790973752419, guid: 07cfb000b1642ea47ac8c7a4311d2c65, type: 3}
       propertyPath: m_Name
       value: m16AttackFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 6642479790973752419, guid: 07cfb000b1642ea47ac8c7a4311d2c65, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6060353462617912625, guid: 07cfb000b1642ea47ac8c7a4311d2c65, type: 3}

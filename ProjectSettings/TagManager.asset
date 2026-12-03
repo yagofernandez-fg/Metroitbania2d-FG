@@ -9,6 +9,7 @@ TagManager:
   - Weapon
   - Currency
   - Muro
+  - HardWeapon
   layers:
   - Default
   - TransparentFX

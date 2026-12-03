@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using static Unity.Burst.Intrinsics.X86.Avx;
 
 public class PJController : MonoBehaviour
 {
@@ -36,6 +37,7 @@ public class PJController : MonoBehaviour
     private float TimerPas = 10;
     bool canAttack = true;
     bool canMove = true;
+    private bool isHardWeapon;
 
 
 
@@ -78,12 +80,18 @@ public class PJController : MonoBehaviour
 
         if (IsGrounded && canAttack)
         {
-            hardAttack();
+            if (GameManager.instance.gameData.CanBrakeWalls)
+            {
+                hardAttack();
+            }
         }
 
         if (IsGrounded && canAttack)
         {
-            Magic();
+            if (GameManager.instance.gameData.CanCastMagic)
+            {
+                Magic();
+            }
         }
 
         if (GameManager.instance.gameData.HasDash)
@@ -110,7 +118,8 @@ public class PJController : MonoBehaviour
             if (Input.GetButtonDown("Magic"))
             {
                 if (GameManager.instance.gameData.Mana > 0)
-                { 
+                {
+                isHardWeapon = false;
                 TimerPas = 0;
                 canAttack = false;
                 rb.linearVelocityX = 0;
@@ -193,6 +202,7 @@ public class PJController : MonoBehaviour
     {
         if (Input.GetButtonDown("HardAttck"))
         {
+            isHardWeapon = true;
             TimerPas = 0;
             canAttack = false;
             rb.linearVelocityX =0;
@@ -277,6 +287,7 @@ public class PJController : MonoBehaviour
     {
         if (Input.GetButtonDown("Attack1")&& IsGrounded)
         {
+            isHardWeapon = false;
             rb.linearVelocityX = 0;
             canMove = false;
             canAttack = false;
@@ -311,9 +322,19 @@ public class PJController : MonoBehaviour
     {
         if (other.tag == "Enemy")
         {
+            print("Golpeado a enemigo");
+
             Vector3 direccion = (transform.position - other.transform.position).normalized;
-            other.gameObject.GetComponent<EnemyController>().GetDamage(GameManager.instance.gameData.Dmg);
-            other.gameObject.GetComponent<EnemyController>().GetHit(-direccion);
+            if (isHardWeapon)
+            {
+                other.gameObject.GetComponent<EnemyController>().GetDamage(GameManager.instance.gameData.Dmg*2);
+                other.gameObject.GetComponent<EnemyController>().GetHit(-direccion);
+            }
+            else
+            {
+                other.gameObject.GetComponent<EnemyController>().GetDamage(GameManager.instance.gameData.Dmg);
+                other.gameObject.GetComponent<EnemyController>().GetHit(-direccion);
+            }  
         }
     }
 
@@ -328,8 +349,9 @@ public class PJController : MonoBehaviour
                 animator.SetTrigger("Die");
                 GameManager.instance.gameData.IsDeath = true;
                 rb.linearVelocityX = 0;
-                //Destroy(gameObject);
-            }
+                GameObject.Find("LvlManager").GetComponent<LvlManager>().gameOver();
+            //Destroy(gameObject);
+        }
             else if(GameManager.instance.gameData.Life > 0)
             {
                 animator.SetTrigger("Hit");

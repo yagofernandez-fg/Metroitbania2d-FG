@@ -36,7 +36,7 @@ public class Embestidor : EnemyController
         while (t < chargeDuration)
         {
             if (IsDead) break;
-            if (IsKnockback) break;
+            //if (IsKnockback) break;
             if (isHitWall) break;
 
             rb.linearVelocityX = dir * chargeSpeed;

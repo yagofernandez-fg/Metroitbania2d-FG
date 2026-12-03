@@ -11,9 +11,13 @@ public class rayoLaserBoss : EnemyController
     [SerializeField] private GameObject player;
     [SerializeField] private GameObject LaserPrefab;
     [SerializeField] private Transform[] LaserSpawn;
+    [Header("Laser normal")]
     [SerializeField] private float TiempoLaserSlide;
     [SerializeField] private float TiempoIrDescanso = 0.5f;
     [SerializeField] private Transform PuntoDescanso;
+    [SerializeField] private float anguloObjetivo;
+
+
     [Header("Barrido centro -> fuera")]
     [SerializeField] private Transform LaserCentro;          
     [SerializeField] private float anguloInicioBarrido = -90f; 
@@ -24,6 +28,8 @@ public class rayoLaserBoss : EnemyController
     [Header("DangerSings")]
     [SerializeField] private float flashTime = 0.5f;
     [SerializeField] private GameObject DangerSingsL,DangerSingsR,DangerSingsC;
+
+    [SerializeField] private ParticleSystem laserParticles;
     
     
     
@@ -33,7 +39,7 @@ public class rayoLaserBoss : EnemyController
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ChangeState(RayoBossState.LASERINFERN);
+        //ChangeState(RayoBossState.LASERINFERN);
     }
 
     private void ChangeState(RayoBossState newBossEstate)
@@ -53,6 +59,7 @@ public class rayoLaserBoss : EnemyController
                 StartCoroutine(LaserInfern(20));
                 break;
             case RayoBossState.DEAD:
+                StartCoroutine(Dead());
                 break;
             case RayoBossState.CANSADO:
                 StartCoroutine(Descanso());
@@ -126,12 +133,13 @@ public class rayoLaserBoss : EnemyController
     IEnumerator RayoLaser(Transform SpawnSide)
     {
         yield return new WaitForSeconds(1f);
+        laserParticles.Play();
         GameObject laser = Instantiate(LaserPrefab, SpawnSide.position, SpawnSide.rotation);
 
         float yRotation = laser.transform.eulerAngles.y;   
         float elapse = 0f;
         float startRotation = laser.transform.eulerAngles.z;
-        float targetRotation = 60f;
+        float targetRotation = anguloObjetivo;
 
         while (elapse < TiempoLaserSlide)
         {
@@ -144,6 +152,7 @@ public class rayoLaserBoss : EnemyController
         }
 
         laser.transform.rotation = Quaternion.Euler(0, yRotation, targetRotation);
+        laserParticles.Stop();
         Destroy(laser);
     }
 
@@ -195,6 +204,7 @@ public class rayoLaserBoss : EnemyController
     IEnumerator LaserBarrido(Vector3 posicion, float yRotation)
     {
         yield return new WaitForSeconds(0.5f); // aviso antes de disparar
+        laserParticles.Play();
         GameObject laser = Instantiate(LaserPrefab, posicion, Quaternion.Euler(0, yRotation, anguloInicioBarrido));
 
         float elapse = 0f;
@@ -206,7 +216,7 @@ public class rayoLaserBoss : EnemyController
             laser.transform.rotation = Quaternion.Euler(0, yRotation, z);
             yield return null;
         }
-
+        laserParticles.Stop();
         Destroy(laser);
     }
 
@@ -240,14 +250,34 @@ public class rayoLaserBoss : EnemyController
         if (this.Life <= 0)
         {
             IsDead = true;
-            ChangeState(RayoBossState.DEAD);
             anim.SetBool("Dead", true);
-            Destroy(this.gameObject, 2f);
+            ChangeState(RayoBossState.DEAD);
         }
         else
         {
             anim.SetTrigger("hit");
         }
+    }
+
+    IEnumerator Dead()
+    {
+
+        DangerSingsL.SetActive(false);
+        DangerSingsR.SetActive(false);
+        DangerSingsC.SetActive(false);
+        yield return new WaitForSeconds(2f);
+        GameObject.Find("LvlManager").GetComponent<LvlManager>().winGame();
+        Destroy(this.gameObject);
+    }
+
+    public override void GetHit(Vector3 dirHit)
+    {
+        return;
+    }
+
+    public void StartFight()
+    {
+        ChangeState(RayoBossState.LASERINFERN);
     }
 
     private void newAttack()

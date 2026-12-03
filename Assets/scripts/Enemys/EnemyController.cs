@@ -155,7 +155,7 @@ public class EnemyController : MonoBehaviour
         
     }
 
-    public void GetHit(Vector3 dirHit)
+    public virtual void GetHit(Vector3 dirHit)
     {
         if (IsDead) return;
 

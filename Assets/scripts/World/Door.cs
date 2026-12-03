@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Door : MonoBehaviour
 {
-    [SerializeField] private int id;
     private Animator DoorAnimator;
     private bool IsClosed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,25 +16,33 @@ public class Door : MonoBehaviour
         {
             CloseDoor();
         }
+        
     }
 
     public void DoorStates(bool open)
     {
-        if (open) OpenDoor();
-        else CloseDoor();
+        if (open)
+        {
+            GameManager.instance.scenarioData.DoorOpen = true;
+            OpenDoor();
+        }
+        else
+        {
+            GameManager.instance.scenarioData.DoorOpen = false;
+            CloseDoor();
+        } 
+        
     }
 
     private void OpenDoor()
     {
         IsClosed = false;
         DoorAnimator.SetBool("Open",true);
-        GameManager.instance.scenarioData.DoorOpen = true;
     }
 
     private void CloseDoor()
     {
         IsClosed = true;
         DoorAnimator.SetBool("Open", false);
-        GameManager.instance.scenarioData.DoorOpen = false;
     }
 }
