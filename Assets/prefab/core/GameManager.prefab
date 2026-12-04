@@ -32,6 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1101504830119476338}
+  - {fileID: 8567662336918757328}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7798282614393963150
@@ -50,16 +51,31 @@ MonoBehaviour:
     life: 10
     maxLife: 10
     potionCount: 2
+    maxPotions: 3
     mana: 1
     maxMana: 10
     maxJump: 1
+    hasDash: 0
     dmg: 1
+    magicDmg: 0
     currency: 0
     Sceneloc: 1
     SpawnPoints: {x: -7.7, y: -6.9, z: 0}
+    boss1Defeted: 0
+    questGiven: 0
+    questCompleted: 0
+    canBrakeWalls: 1
+    boss1D: 0
+    boss2D: 0
+    boss3D: 0
+    isLampColected: 0
+    canCastMagic: 0
   doorToGo: 0
   Intransition: 0
   SaveSlot: 
+  scenarioData:
+    doorOpen: 0
+    firstBossDefeated: 0
   IsFromLoad: 0
 --- !u!114 &2866255636852281226
 MonoBehaviour:
@@ -149,6 +165,50 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &1602619222184973958
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8567662336918757328}
+  - component: {fileID: 8674551070148551633}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8567662336918757328
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602619222184973958}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -5.20767, y: 1.53252, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5561233606018515680}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8674551070148551633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602619222184973958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16e1944b7aaed934eb7180f84f619f3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
 --- !u!1 &6504315970234866111
 GameObject:
   m_ObjectHideFlags: 0

@@ -5559,6 +5559,7 @@ MonoBehaviour:
   winPanel: {fileID: 1138238826}
   BarLife: {fileID: 705599634}
   BarMana: {fileID: 705599633}
+  LvlMusic: {fileID: 8300000, guid: a1af18965f15b5a4281baabb7fb9017c, type: 3}
 --- !u!4 &1145132569
 Transform:
   m_ObjectHideFlags: 0
@@ -67712,6 +67713,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -3.639999
       objectReference: {fileID: 0}
+    - target: {fileID: 3400621664972706313, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: Life
       value: 1
@@ -70083,6 +70088,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartFigth
   boss: {fileID: 1357542882}
+  BossMusic: {fileID: 8300000, guid: f7936d36fdac9c24e95013c32df4a785, type: 3}
 --- !u!1001 &1802191784
 PrefabInstance:
   m_ObjectHideFlags: 0

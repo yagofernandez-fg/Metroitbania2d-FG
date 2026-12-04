@@ -12,6 +12,9 @@ public class StartBoss2 : MonoBehaviour
     public static Action OnCombatStart;
     [SerializeField] private GameObject DashGemaPrefab;
     [SerializeField] private GameObject GemaSpawnPoint;
+    [SerializeField] private AudioClip BossMusic;
+    [SerializeField] private AudioClip NormalMusic;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,6 +32,7 @@ public class StartBoss2 : MonoBehaviour
         {
             if (collision.gameObject.CompareTag("Player"))
             {
+                AudioManager.instance.PlayMusic(BossMusic);
                 StartCoroutine(EncenderLuz(true));
                 OnCombatStart?.Invoke();
             }
@@ -37,6 +41,8 @@ public class StartBoss2 : MonoBehaviour
     private void defeatBoss()
     {
         StartCoroutine(DisplayPlataforms());
+        AudioManager.instance.StopMusic();
+        AudioManager.instance.PlayMusic(NormalMusic);
         Instantiate(DashGemaPrefab, GemaSpawnPoint.transform.position, Quaternion.identity);
     }
 

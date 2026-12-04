@@ -96585,8 +96585,10 @@ MonoBehaviour:
   - {fileID: 960373702}
   MessagePanel: {fileID: 2115616047}
   gameOverPaner: {fileID: 0}
+  winPanel: {fileID: 0}
   BarLife: {fileID: 2115616052}
   BarMana: {fileID: 2115616050}
+  LvlMusic: {fileID: 8300000, guid: a66578010b9723442baa969933e5b892, type: 3}
 --- !u!4 &1402440961
 Transform:
   m_ObjectHideFlags: 0

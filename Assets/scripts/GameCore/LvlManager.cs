@@ -21,13 +21,16 @@ public class LvlManager : MonoBehaviour
     private float ActLife, ActMana;
     private Vector3 TInitLife, TInitMana;
 
+    [SerializeField] private AudioClip LvlMusic;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Transform PJ = GameObject.FindWithTag("Player").transform;
 
-
+        AudioManager.instance.PlayMusic(LvlMusic);
+        
         if (GameManager.instance.IsFromLoad)
         {
             PJ.position = GameManager.instance.gameData.SpawnPoint;

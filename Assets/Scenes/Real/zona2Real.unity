@@ -2851,6 +2851,8 @@ MonoBehaviour:
   - {fileID: 712126678}
   DashGemaPrefab: {fileID: 1107630422313226522, guid: c532c48f201ba284bbff1c833b8de4d3, type: 3}
   GemaSpawnPoint: {fileID: 734514818}
+  BossMusic: {fileID: 8300000, guid: 8d68cd83147de374b968f8280996b022, type: 3}
+  NormalMusic: {fileID: 8300000, guid: a1af18965f15b5a4281baabb7fb9017c, type: 3}
 --- !u!4 &675095956
 Transform:
   m_ObjectHideFlags: 0
@@ -127350,6 +127352,7 @@ MonoBehaviour:
   winPanel: {fileID: 0}
   BarLife: {fileID: 1732287735}
   BarMana: {fileID: 1732287733}
+  LvlMusic: {fileID: 8300000, guid: a1af18965f15b5a4281baabb7fb9017c, type: 3}
 --- !u!4 &1381006992
 Transform:
   m_ObjectHideFlags: 0
