@@ -35,6 +35,19 @@ public class BossController : EnemyController
     [SerializeField] private float JumpSpeed;
     [SerializeField] private float MinXJump,MaxXJump;
     [SerializeField] private float knockBackForce;
+    [SerializeField] private ParticleSystem LandParticles;
+
+    [Header("Sonidos")]
+    [SerializeField] private AudioClip roarSound;
+    [SerializeField] private AudioClip rockSound;
+    [SerializeField] private AudioClip jumpSound;
+    [SerializeField] private AudioClip landSound;
+    [SerializeField] private AudioClip rollStartSound;
+    [SerializeField] private AudioClip wallHitSound;
+    [SerializeField] private AudioClip stepSound;
+    [SerializeField] private float stepInterval = 0.5f;
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField] private AudioClip deathSound;
 
     private CapsuleCollider2D col;
     private SpriteRenderer spriteRenderer;
@@ -112,6 +125,7 @@ public class BossController : EnemyController
     IEnumerator Roar()
     {
         anim.SetBool("Roar", true);
+        AudioManager.instance.PlaySfx(roarSound);
         yield return new WaitForSeconds(.5f);
         RoarParticule.Play();
         yield return StartCoroutine(InstanciateRocas());
@@ -124,6 +138,8 @@ public class BossController : EnemyController
     IEnumerator InstanciateRocas()
     {
         float elapse = 0;
+
+        int rocaCount = 0;
         while (elapse < timeRocasI)
         {
             elapse += RocaSpawnRate;
@@ -134,6 +150,7 @@ public class BossController : EnemyController
             Quaternion RandomRotation = Quaternion.Euler(0, 0, Random.Range(0, 360));
 
             GameObject Roca =Instantiate(RocaProjectils[RocaR], SpawnPoint, RandomRotation);
+            if (rocaCount++ % 2 == 0) AudioManager.instance.PlaySfx(rockSound);
             Roca.GetComponent<ConstantForce2D>().torque = Random.Range(90f, 160f);
 
             Camera.main.GetComponent<CaneraController>().StartShacke(timeRocasI,20,.01f,1);
@@ -144,11 +161,14 @@ public class BossController : EnemyController
 
     IEnumerator Jump()
     {
+
         Vector3 initialPosition = transform.position;
         
         float targetPosX =Mathf.Clamp(player.transform.position.x,MinXJump,MaxXJump) ;
         anim.SetBool("Jump", true);
+        
         yield return new WaitForSeconds(0.7f);
+        AudioManager.instance.PlaySfx(jumpSound);
         float elapse = 0;
         
         while (elapse<1)
@@ -163,6 +183,8 @@ public class BossController : EnemyController
             yield return null;
         }
         anim.SetBool("Jump", false);
+        LandParticles.Play();
+        AudioManager.instance.PlaySfx(landSound);
         yield return new WaitForSeconds(.6f);
         ChangeState(BossEstate.IDLE);
 
@@ -170,6 +192,7 @@ public class BossController : EnemyController
 
     private void Dead()
     {
+        AudioManager.instance.PlaySfx(deathSound);
         RoarParticule.Stop();
         StopAllCoroutines();
         OnBossDefeated?.Invoke();
@@ -205,6 +228,7 @@ public class BossController : EnemyController
         yield return new WaitForSeconds(1.29f);
         
         IsRolling = true;
+        AudioManager.instance.PlaySfx(rollStartSound);
         rb.linearVelocity = transform.right * rollSpeed;
         yield return new WaitUntil(() => IsRolling == false);
         anim.SetBool("Roll", false);
@@ -222,8 +246,15 @@ public class BossController : EnemyController
         print("Point T "+CenterP.position);
         
         print("Boss T "+transform.position);
+        float stepTimer = 0;
         while (transform.position.x > CenterP.position.x + distanceToAttack || transform.position.x < CenterP.position.x - distanceToAttack)
         {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0)                        
+            {
+                AudioManager.instance.PlaySfx(stepSound);
+                stepTimer = stepInterval;
+            }
             rb.linearVelocity = transform.right * MoveSpeed;
             yield return null;
         }
@@ -275,6 +306,7 @@ public class BossController : EnemyController
         base.OnTriggerEnter2D(other);
         if (other.gameObject.tag == "Muro")
         {
+            AudioManager.instance.PlaySfx(wallHitSound);
             IsRolling = false;
         }
     }
@@ -283,7 +315,11 @@ public class BossController : EnemyController
     {
         base.GetDamage(damage);
         if (IsDead) ChangeState(BossEstate.DEATH);
-        else StartCoroutine(Hit());
+        else
+        {
+            AudioManager.instance.PlaySfx(hitSound);
+            StartCoroutine(Hit());
+        }
     }
 
     IEnumerator Hit()

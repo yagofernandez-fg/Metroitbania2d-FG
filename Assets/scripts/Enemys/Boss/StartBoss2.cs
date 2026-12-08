@@ -32,7 +32,7 @@ public class StartBoss2 : MonoBehaviour
         {
             if (collision.gameObject.CompareTag("Player"))
             {
-                AudioManager.instance.PlayMusic(BossMusic);
+                AudioManager.instance.PlayMusic(BossMusic, false, 1f, 0.3f);
                 StartCoroutine(EncenderLuz(true));
                 OnCombatStart?.Invoke();
             }
@@ -42,7 +42,7 @@ public class StartBoss2 : MonoBehaviour
     {
         StartCoroutine(DisplayPlataforms());
         AudioManager.instance.StopMusic();
-        AudioManager.instance.PlayMusic(NormalMusic);
+        AudioManager.instance.PlayMusic(NormalMusic, true, 1f, 0.3f);
         Instantiate(DashGemaPrefab, GemaSpawnPoint.transform.position, Quaternion.identity);
     }
 

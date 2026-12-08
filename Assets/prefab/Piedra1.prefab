@@ -194,4 +194,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   ImpulseForce: 0
   rb: {fileID: 6698255901522276166}
-  dmg: 4
+  dmg: 2
+  launchSound: {fileID: 8300000, guid: 865efbb07a83bab44a7de1ea02cc886b, type: 3}

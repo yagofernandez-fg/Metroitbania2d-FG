@@ -681,7 +681,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -93357,6 +93357,9 @@ MonoBehaviour:
   questText: Aqui no se vende ha desconocidos, tines que hacerme un favorcito primero, tines que recuperarme mi regadera para mis plantas que la perdi el otrodia y me da pereza buscarla. pero con esa arm pocha no vas a poder explorar bien , dejame que te la megoro .... Ya esta
   questGetedText: 'Busca mi regader que si no no te doy ni agua '
   questCompleted: Gracias por mi regadera, en que puedo ayudarte
+  buySound: {fileID: 8300000, guid: 1e91852b0d4dfa94c8406f524a10ecda, type: 3}
+  errorSound: {fileID: 8300000, guid: 19a93550a732a6540a566c3b73f9542b, type: 3}
+  lockedSound: {fileID: 8300000, guid: 4774ee007aa3a884b9c36d5829428881, type: 3}
 --- !u!1001 &927548834
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94366,8 +94369,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 96, y: 20}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 120.93262, y: 20}
+  m_SizeDelta: {x: 150.1346, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1249672481
 MonoBehaviour:
@@ -94389,7 +94392,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: X
+  m_text: XXX
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18a7791836d42344db4693d46e78b48c, type: 2}
   m_sharedMaterial: {fileID: 5605918361518781495, guid: 18a7791836d42344db4693d46e78b48c, type: 2}
@@ -96589,6 +96592,8 @@ MonoBehaviour:
   BarLife: {fileID: 2115616052}
   BarMana: {fileID: 2115616050}
   LvlMusic: {fileID: 8300000, guid: a66578010b9723442baa969933e5b892, type: 3}
+  MenuMusic: {fileID: 0}
+  Ambiente: {fileID: 0}
 --- !u!4 &1402440961
 Transform:
   m_ObjectHideFlags: 0
@@ -101956,6 +101961,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
+      propertyPath: gameData.boss1D
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
       propertyPath: gameData.hasDash
       value: 1
       objectReference: {fileID: 0}
@@ -101966,6 +101975,18 @@ PrefabInstance:
     - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
       propertyPath: gameData.currency
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
+      propertyPath: gameData.questGiven
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
+      propertyPath: gameData.canBrakeWalls
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
+      propertyPath: gameData.questCompleted
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -102408,8 +102429,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 96, y: 20}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 118.56213, y: 20}
+  m_SizeDelta: {x: 154.8757, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1844309675
 MonoBehaviour:
@@ -102431,7 +102452,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: X
+  m_text: XXX
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 18a7791836d42344db4693d46e78b48c, type: 2}
   m_sharedMaterial: {fileID: 5605918361518781495, guid: 18a7791836d42344db4693d46e78b48c, type: 2}
@@ -103529,11 +103550,11 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 278991434}
+  - {fileID: 2115616045}
   - {fileID: 1238716389}
   - {fileID: 690911184}
   - {fileID: 443371901}
   - {fileID: 1402440961}
-  - {fileID: 2115616045}
   - {fileID: 1606442993}
   - {fileID: 1444144130}
   - {fileID: 868655307}

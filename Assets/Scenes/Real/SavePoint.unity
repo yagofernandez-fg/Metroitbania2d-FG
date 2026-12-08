@@ -157,8 +157,10 @@ MonoBehaviour:
   - {fileID: 2056996231}
   MessagePanel: {fileID: 944638147}
   gameOverPaner: {fileID: 0}
+  winPanel: {fileID: 0}
   BarLife: {fileID: 944638152}
   BarMana: {fileID: 944638150}
+  LvlMusic: {fileID: 8300000, guid: a66578010b9723442baa969933e5b892, type: 3}
 --- !u!4 &100322326
 Transform:
   m_ObjectHideFlags: 0
@@ -220,6 +222,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 1
+  yMin: 0
+  yMax: 0
 --- !u!212 &128258097
 SpriteRenderer:
   serializedVersion: 3
@@ -1091,6 +1095,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.85
+  yMin: 0
+  yMax: 0
 --- !u!212 &627384178
 SpriteRenderer:
   serializedVersion: 3
@@ -1882,6 +1888,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.65
+  yMin: 0
+  yMax: 0
 --- !u!212 &1016613447
 SpriteRenderer:
   serializedVersion: 3
@@ -2189,6 +2197,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.2
+  yMin: 0
+  yMax: 0
 --- !u!212 &1070908945
 SpriteRenderer:
   serializedVersion: 3
@@ -5572,6 +5582,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.35
+  yMin: 0
+  yMax: 0
 --- !u!212 &1345210759
 SpriteRenderer:
   serializedVersion: 3
@@ -5678,6 +5690,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.45
+  yMin: 0
+  yMax: 0
 --- !u!212 &1431398472
 SpriteRenderer:
   serializedVersion: 3

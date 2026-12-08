@@ -20,16 +20,19 @@ public class LvlManager : MonoBehaviour
 
     private float ActLife, ActMana;
     private Vector3 TInitLife, TInitMana;
-
+    [Header("Sounds")]
     [SerializeField] private AudioClip LvlMusic;
+    [SerializeField] private AudioClip MenuMusic;
+    [SerializeField] private AudioClip Ambiente;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Transform PJ = GameObject.FindWithTag("Player").transform;
-
-        AudioManager.instance.PlayMusic(LvlMusic);
+        if (Ambiente != null)
+            AudioManager.instance.PlayAmbient(Ambiente,0.2f);
+        AudioManager.instance.PlayMusic(LvlMusic, true, 1f, 0.3f);
         
         if (GameManager.instance.IsFromLoad)
         {
@@ -123,6 +126,7 @@ public class LvlManager : MonoBehaviour
     public void MainMenuButton()
     {
         Time.timeScale = 1;
+        AudioManager.instance.PlayMusic(MenuMusic, true, 1f, 0.3f);
         SceneController.instance.NextZone("MainMenu");
     }
     public void QuitGame()

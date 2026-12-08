@@ -10,10 +10,11 @@ public class EnemyProjectile : MonoBehaviour
     private bool IsInAir = false;
     
     private Transform player;
-    private float Maxy =0;
-    private int derecha = 1;
-    
-    
+    [Header("Sonidos")]
+    [SerializeField] private AudioClip launchSound;
+
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -40,6 +41,7 @@ public class EnemyProjectile : MonoBehaviour
 
     public void ImpulseProjectile(Transform PlayerTransform)
     {
+        AudioManager.instance.PlaySfx(launchSound);
         IsInAir = true;
         player = PlayerTransform;
         Vector3 targetPosition = new Vector3(
@@ -59,6 +61,8 @@ public class EnemyProjectile : MonoBehaviour
     public void ImpulseProjectile()
     {
         IsInAir = true;
+
+        AudioManager.instance.PlaySfx(launchSound);
         rb.AddForce(transform.right * ImpulseForce);
     }
 

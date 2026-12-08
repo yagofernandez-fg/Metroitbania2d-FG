@@ -23,6 +23,8 @@ public class GameData
     [SerializeField]private float magicDmg;
     [Header("Currensy")]
     [SerializeField]private int currency;
+    [SerializeField] private int timesBuyDefence = 0;
+    [SerializeField] private int timesBuyAttack = 0;
     
     [Header("SaveData")]
     [SerializeField] private string Sceneloc; 
@@ -48,6 +50,17 @@ public class GameData
         this.currency = 0;
         Sceneloc = "StartLvl";
     }
+    public int TimesBuyDefence
+    {
+        get { return timesBuyDefence; }
+        set { timesBuyDefence = value; }
+    }
+    public int TimesBuyAttack
+    {
+        get { return timesBuyAttack; }
+        set { timesBuyAttack = value; }
+    }
+
 
     public bool CanCastMagic
     {

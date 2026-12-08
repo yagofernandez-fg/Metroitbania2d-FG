@@ -1511,6 +1511,71 @@ Transform:
   - {fileID: 1516522815}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &455861371 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7346678705901332130, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+  m_PrefabInstance: {fileID: 1407254873}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &455861375
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 455861371}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 3138668064292814035, guid: ea6d478fff239df41aa8c9d47bd05696, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 5.46875, y: 5.3125}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &473226508
 GameObject:
   m_ObjectHideFlags: 0
@@ -5560,6 +5625,8 @@ MonoBehaviour:
   BarLife: {fileID: 705599634}
   BarMana: {fileID: 705599633}
   LvlMusic: {fileID: 8300000, guid: a1af18965f15b5a4281baabb7fb9017c, type: 3}
+  MenuMusic: {fileID: 0}
+  Ambiente: {fileID: 8300000, guid: e5f8f6b9435b4f7438620edcf17ab002, type: 3}
 --- !u!4 &1145132569
 Transform:
   m_ObjectHideFlags: 0
@@ -67701,6 +67768,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -1.29
       objectReference: {fileID: 0}
+    - target: {fileID: 907412790636603368, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3027311992523141747, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: m_Name
       value: BossFinal
@@ -67713,18 +67784,38 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -3.639999
       objectReference: {fileID: 0}
+    - target: {fileID: 3393759842033746403, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3400621664972706313, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: Life
-      value: 1
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: Damage
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: player
       value: 
       objectReference: {fileID: 111287002}
+    - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: restSound
+      value: 
+      objectReference: {fileID: 8300000, guid: bc8f86087c8ff574f8bd866de7def48d, type: 3}
+    - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: laserSound
+      value: 
+      objectReference: {fileID: 8300000, guid: ba1cd747e142aa142a02ce10ab9eb6d9, type: 3}
+    - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: chargeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 299379fb7c92e98439826d29636ee536, type: 3}
     - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: DangerSingsL
       value: 
@@ -67734,9 +67825,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1187702001}
     - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: bossHitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5c69eb2fcf8329d429cfd035a62af4d6, type: 3}
+    - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: warningSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 25b9f91c44badd04592e3e2ccf4a142d, type: 3}
+    - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: anguloObjetivo
-      value: 75
+      value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: bossDeathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 3e9e2dd9b2bd1b44b8c395c61c9b472e, type: 3}
     - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: TiempoIrDescanso
       value: 1
@@ -67801,10 +67904,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -4.44
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8490970782769841457, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      propertyPath: m_SortingOrder
+      value: 10
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 7888505122096836721, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7346678705901332130, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 455861375}
   m_SourcePrefab: {fileID: 100100000, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
 --- !u!4 &1420448819 stripped
 Transform:
@@ -70236,7 +70347,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
       propertyPath: gameData.life
-      value: 2
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7798282614393963150, guid: ac902814f5a6d5c4ab3bb39490cb5fb9, type: 3}
       propertyPath: gameData.hasDash

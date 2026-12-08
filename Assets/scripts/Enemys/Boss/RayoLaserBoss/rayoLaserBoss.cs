@@ -30,12 +30,20 @@ public class rayoLaserBoss : EnemyController
     [SerializeField] private GameObject DangerSingsL,DangerSingsR,DangerSingsC;
 
     [SerializeField] private ParticleSystem laserParticles;
-    
-    
-    
-    
-    
-    
+
+    [Header("Sonidos")]
+    [SerializeField] private AudioClip warningSound;
+    [SerializeField] private AudioClip chargeSound;
+    [SerializeField] private AudioClip laserSound;
+    [SerializeField] private AudioClip bossHitSound;
+    [SerializeField] private AudioClip bossDeathSound;
+    [SerializeField] private AudioClip restSound;
+
+
+
+
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,7 +54,7 @@ public class rayoLaserBoss : EnemyController
     {
         this.state = newBossEstate;
 
-        LoockTo(player.transform);
+        //LoockTo(player.transform); PQ SI NO LAS SEÑALES SE IMBIERTEN
         switch (state)
         {
             case RayoBossState.ONESIDE:
@@ -84,7 +92,7 @@ public class rayoLaserBoss : EnemyController
         yield return new WaitForSeconds(1);
         anim.SetBool("Attack",true);
         yield return new WaitForSeconds(0.6f);   
-        yield return StartCoroutine(RayoLaser(LaserSpawn[(int)RandomSide]));
+        yield return StartCoroutine(RayoLaser(LaserSpawn[(int)RandomSide], anguloObjetivo));
         anim.SetBool("Attack",false);
 
         newAttack();
@@ -97,8 +105,8 @@ public class rayoLaserBoss : EnemyController
         yield return new WaitForSeconds(1);
         anim.SetBool("Attack",true);
         yield return new WaitForSeconds(0.6f);
-        StartCoroutine(RayoLaser(LaserSpawn[0]));
-        yield return StartCoroutine(RayoLaser(LaserSpawn[1]));
+        StartCoroutine(RayoLaser(LaserSpawn[0], 75));
+        yield return StartCoroutine(RayoLaser(LaserSpawn[1], 75));
         anim.SetBool("Attack",false);
 
         newAttack();
@@ -106,6 +114,7 @@ public class rayoLaserBoss : EnemyController
 
     IEnumerator Descanso()
     {
+        AudioManager.instance.PlaySfx(restSound);
         yield return new WaitForSeconds(.2f);
         float elapse = 0;
         while (elapse < TiempoIrDescanso)
@@ -130,16 +139,18 @@ public class rayoLaserBoss : EnemyController
         
     }
 
-    IEnumerator RayoLaser(Transform SpawnSide)
+    IEnumerator RayoLaser(Transform SpawnSide , float laserAngle)
     {
+        
         yield return new WaitForSeconds(1f);
+        AudioManager.instance.PlaySfx(laserSound);
         laserParticles.Play();
         GameObject laser = Instantiate(LaserPrefab, SpawnSide.position, SpawnSide.rotation);
 
         float yRotation = laser.transform.eulerAngles.y;   
         float elapse = 0f;
         float startRotation = laser.transform.eulerAngles.z;
-        float targetRotation = anguloObjetivo;
+        float targetRotation = laserAngle;
 
         while (elapse < TiempoLaserSlide)
         {
@@ -162,6 +173,7 @@ public class rayoLaserBoss : EnemyController
         StartCoroutine(WarningLigth(DangerSingsL));
         yield return new WaitForSeconds(1f);
         anim.SetBool("Attack",true);
+        AudioManager.instance.PlaySfx(chargeSound);
         float t = 0f;
         while (t < 1.3f) // carga el jefe tiembla
         {
@@ -175,7 +187,7 @@ public class rayoLaserBoss : EnemyController
         {
             float random = Random.Range(0.02f, 0.1f);
             int RandomSide = Random.Range(0, 2);
-            StartCoroutine(RayoLaser(LaserSpawn[(int)RandomSide]));
+            StartCoroutine(RayoLaser(LaserSpawn[(int)RandomSide], 75));
             yield return new WaitForSeconds(random);
         }
         yield return new WaitForSeconds(3f);
@@ -185,6 +197,7 @@ public class rayoLaserBoss : EnemyController
     IEnumerator BarridoCentro()
     {
         yield return new WaitForSeconds(1);
+        AudioManager.instance.PlaySfx(laserSound);
         anim.SetBool("Attack", true);
         StartCoroutine(WarningLigth(DangerSingsC));
         yield return new WaitForSeconds(0.6f);
@@ -223,6 +236,7 @@ public class rayoLaserBoss : EnemyController
 
     IEnumerator WarningLigth(GameObject Saing)
     {
+        AudioManager.instance.PlaySfx(warningSound);
         Saing.SetActive(true);
 
         SpriteRenderer sr = Saing.GetComponent<SpriteRenderer>();
@@ -249,12 +263,14 @@ public class rayoLaserBoss : EnemyController
         Life -= damage;
         if (this.Life <= 0)
         {
+            AudioManager.instance.PlaySfx(bossDeathSound);
             IsDead = true;
             anim.SetBool("Dead", true);
             ChangeState(RayoBossState.DEAD);
         }
         else
         {
+            AudioManager.instance.PlaySfx(bossHitSound);
             anim.SetTrigger("hit");
         }
     }

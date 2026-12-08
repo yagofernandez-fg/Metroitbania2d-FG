@@ -1,17 +1,17 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager instance;
-    
+
     private AudioSource musicSource;
     private AudioSource musicSource2;
-    private AudioSource[] sfxSorce;
-    private AudioSource ambientSorce;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private AudioSource[] sfxSources;
+    private AudioSource ambientSource;
+
+    private bool isMusicSource1Active = true;
+    private Coroutine fadeCoroutine;
 
     private void Awake()
     {
@@ -19,6 +19,7 @@ public class AudioManager : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
+            InitializeSources();
         }
         else
         {
@@ -26,91 +27,152 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    void Start()
+    private void InitializeSources()
     {
         musicSource = gameObject.AddComponent<AudioSource>();
         musicSource2 = gameObject.AddComponent<AudioSource>();
-        ambientSorce = gameObject.AddComponent<AudioSource>();
-        sfxSorce = new AudioSource[15];
+        ambientSource = gameObject.AddComponent<AudioSource>();
 
-        for (int i = 0; i < sfxSorce.Length; i++)
+        musicSource.playOnAwake = false;
+        musicSource2.playOnAwake = false;
+        ambientSource.playOnAwake = false;
+
+        musicSource.loop = true;
+        musicSource2.loop = true;
+        ambientSource.loop = true;
+
+        sfxSources = new AudioSource[15];
+        for (int i = 0; i < sfxSources.Length; i++)
         {
-            sfxSorce[i] = gameObject.AddComponent<AudioSource>();
+            sfxSources[i] = gameObject.AddComponent<AudioSource>();
+            sfxSources[i].playOnAwake = false;
+            sfxSources[i].loop = false;
         }
     }
 
-    public void PlayMusic(AudioClip clip,bool fade=false,float fadeTime=1)
+
+    public void PlayMusic(AudioClip clip, bool fade = false, float fadeTime = 1f, float volumen = 0.5f)
     {
-        if (fade)
+        if (clip == null) return;
+
+        AudioSource current = isMusicSource1Active ? musicSource : musicSource2;
+        AudioSource next = isMusicSource1Active ? musicSource2 : musicSource;
+
+        // Evita reiniciar si ya suena la misma canción
+        if (current.isPlaying && current.clip == clip) return;
+
+        if (fadeCoroutine != null)
         {
-            if (musicSource.isPlaying)
-            {
-                musicSource2.clip = clip;
-                musicSource2.loop = true;
-                musicSource2.Play();
-                StartCoroutine(FadeOut(musicSource, musicSource2, fadeTime));
-            }
-            else
-            {
-                musicSource.clip = clip;
-                musicSource.loop = false;
-                musicSource.Play();
-                StartCoroutine(FadeOut(musicSource2,musicSource , fadeTime));
-            }
+            StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+            // Deja todo limpio antes de iniciar un nuevo fade
+            current.volume = 1f;
+            next.Stop();
+            next.volume = 0f;
+        }
+
+        if (fade && current.isPlaying)
+        {
+            next.clip = clip;
+            next.loop = true;
+            next.volume = 0f;
+            next.Play();
+
+            fadeCoroutine = StartCoroutine(CrossFade(current, next, fadeTime));
+            isMusicSource1Active = !isMusicSource1Active;
         }
         else
         {
-            musicSource.clip = clip;
-            musicSource.loop = true;
-            musicSource.Play();
-            musicSource2.Stop();
+            current.Stop();
+            next.Stop();
+
+            current.clip = clip;
+            current.loop = true;
+            current.volume = volumen;
+            current.Play();
         }
     }
 
     public void StopMusic()
     {
+        if (fadeCoroutine != null)
+        {
+            StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+        }
+
         musicSource.Stop();
         musicSource.clip = null;
+        musicSource.volume = 1f;
+
+        musicSource2.Stop();
+        musicSource2.clip = null;
+        musicSource2.volume = 1f;
     }
 
-    public void PlayAmbient(AudioClip clip)
+    private IEnumerator CrossFade(AudioSource from, AudioSource to, float time)
     {
-        ambientSorce.clip = clip;
-        ambientSorce.loop = true;
-        ambientSorce.Play();
+        float elapsed = 0f;
+        time = Mathf.Max(time, 0.01f);
+
+        while (elapsed < time)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / time);
+
+            from.volume = Mathf.Lerp(1f, 0f, t);
+            to.volume = Mathf.Lerp(0f, 1f, t);
+
+            yield return null;
+        }
+
+        from.Stop();
+        from.clip = null;
+        from.volume = 1f;
+        to.volume = 1f;
+
+        fadeCoroutine = null;
+    }
+
+
+    public void PlayAmbient(AudioClip clip, float volume = 1f)
+    {
+        if (clip == null) return;
+        if (ambientSource.isPlaying && ambientSource.clip == clip) return;
+
+        ambientSource.clip = clip;
+        ambientSource.volume = volume;
+        ambientSource.loop = true;
+        ambientSource.Play();
     }
 
     public void StopAmbient()
     {
-        ambientSorce.Stop();
-        ambientSorce.clip = null;
+        ambientSource.Stop();
+        ambientSource.clip = null;
     }
 
-    public void PlaySfx(AudioClip clip)
+
+    public void PlaySfx(AudioClip clip, float volume = 1f)
     {
-        for (int i = 0; i < sfxSorce.Length; i++)
+        if (clip == null) return;
+
+        for (int i = 0; i < sfxSources.Length; i++)
         {
-            if (sfxSorce[i].isPlaying)
+            if (!sfxSources[i].isPlaying)
             {
-                sfxSorce[i].clip = clip;
-                sfxSorce[i].loop = false;
-                sfxSorce[i].Play();
-                break;
+                sfxSources[i].clip = clip;
+                sfxSources[i].volume = volume;
+                sfxSources[i].loop = false;
+                sfxSources[i].Play();
+                return;
             }
         }
-    }
 
-    IEnumerator FadeOut(AudioSource currentAudio,AudioSource nextAudo,float time)
-    {
-        float elapse = 0;
-        while (elapse<time)
-        {
-            elapse += Time.deltaTime;
-            
-            currentAudio.volume = Mathf.Lerp(1, 0, elapse);
-            nextAudo.volume = Mathf.Lerp(0, 1, elapse);
-            
-            yield return null;
-        }
+        // Si todos están ocupados, reutiliza el primero
+        sfxSources[0].Stop();
+        sfxSources[0].clip = clip;
+        sfxSources[0].volume = volume;
+        sfxSources[0].Play();
     }
 }

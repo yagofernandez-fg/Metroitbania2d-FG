@@ -121,7 +121,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 4
+  m_SortingOrder: 5
   m_MaskInteraction: 1
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -159,7 +159,7 @@ Transform:
   m_GameObject: {fileID: 7811167811445283527}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.02, y: 9.09, z: 0}
+  m_LocalPosition: {x: 11.95, y: 14.23, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -280,15 +280,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   MoveSpeed: 5
-  Life: 10
+  Life: 1
   Damage: 1
   distanceToAttack: 1
   attackRate: 0
   BloodParticule: {fileID: 8299633983346247289, guid: d8d8c4cd94cff4c4a94747c646dae6a0, type: 3}
   BloodColor: {r: 0.06666667, g: 0.21568629, b: 0.24313727, a: 0}
   KnockbackForce: 0
-  CurrencyPrefab: {fileID: 0}
-  CurrencyAmount: 0
+  anim: {fileID: 0}
+  CurrencyPrefab: {fileID: 157459916749620660, guid: 30549bbc3d0037e428ebfcca81d3172c, type: 3}
+  CurrencyAmount: 20
   canPatrol: 0
   patrolPoints: []
   bossEstate: 0
@@ -317,11 +318,21 @@ MonoBehaviour:
   timeRocasI: 4
   RocaSpawnRate: 0.3
   RoarParticule: {fileID: 0}
-  jumpHeight: 0.5
+  jumpHeight: -34.09
   JumpSpeed: 0.7
-  MinXJump: 7.8
-  MaxXJump: 26.6
+  MinXJump: -55.45
+  MaxXJump: -37.33
   knockBackForce: 3
+  roarSound: {fileID: 8300000, guid: 4d1d6c00ac25b3042951e00e837861ed, type: 3}
+  rockSound: {fileID: 8300000, guid: 64ef48991eb85264688072fddec49158, type: 3}
+  jumpSound: {fileID: 8300000, guid: ac86b9dc2f04ab3429e47c7b5d3f1ce7, type: 3}
+  landSound: {fileID: 8300000, guid: 18b32d89b4dc3eb4aa11f9b3d11e06b9, type: 3}
+  rollStartSound: {fileID: 8300000, guid: fc7c3e621fffe034998719e81e8c3312, type: 3}
+  wallHitSound: {fileID: 8300000, guid: 2d35152f2d44a9746823b5fc3b655ae0, type: 3}
+  stepSound: {fileID: 8300000, guid: 2fb34d5179992f94d9f2eecaa1892eef, type: 3}
+  stepInterval: 0.5
+  hitSound: {fileID: 8300000, guid: 17cb838a4b9bd154a96ebd984fa96e4a, type: 3}
+  deathSound: {fileID: 8300000, guid: 1222e56bcb5b5cd4da57a905ff134603, type: 3}
 --- !u!1 &9072683575503431612
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,7 +358,7 @@ Transform:
   m_GameObject: {fileID: 9072683575503431612}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.38, y: 9.22, z: 0}
+  m_LocalPosition: {x: -9.09, y: 13.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

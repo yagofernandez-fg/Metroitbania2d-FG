@@ -24,7 +24,11 @@ public class SaveStoneController : MonoBehaviour
         {
             GameManager.instance.gameData.SceneLoc = SceneManager.GetActiveScene().name;
             GameManager.instance.gameData.SpawnPoint = this.transform.position;
-            
+
+            GameManager.instance.gameData.PotionCount = GameManager.instance.gameData.MaxPotions;
+            GameObject.Find("LvlManager").GetComponent<LvlManager>().UpdatePotionCount();
+
+
             GameManager.instance.SaveData();
             
             StartCoroutine(Saving());

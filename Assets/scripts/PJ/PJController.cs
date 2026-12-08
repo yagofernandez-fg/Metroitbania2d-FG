@@ -32,6 +32,25 @@ public class PJController : MonoBehaviour
 
     [SerializeField] private GameObject LanternPrefab;
 
+    [Header("Sonidos")]
+    [SerializeField] private AudioClip jumpSound;
+    [SerializeField] private AudioClip attack1Sound;
+    [SerializeField] private AudioClip attack2Sound;
+    [SerializeField] private AudioClip hardAttackSound;
+    [SerializeField] private AudioClip magicSound;
+    [SerializeField] private AudioClip dashSound;
+    [SerializeField] private AudioClip drinkPotionSound;
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private AudioClip deathSound;
+    [SerializeField] private AudioClip hitEnemySound;
+    [SerializeField] private AudioClip noManaSound;
+
+    [Header("Footsteps")]
+    [SerializeField] private AudioClip[] stepSounds;
+    [SerializeField] private float stepInterval = 0.3f;
+    private float stepTimer;
+
+
     private LvlManager lvlManager;
 
     private float TimerPas = 10;
@@ -67,6 +86,8 @@ public class PJController : MonoBehaviour
         {
             move();
             jump();
+
+            Footsteps();
         }
         
         if (TimerPas >= attackRate)
@@ -124,7 +145,8 @@ public class PJController : MonoBehaviour
                 canAttack = false;
                 rb.linearVelocityX = 0;
                 animator.SetTrigger("Magic");
-                    Vector2 dir = transform.position;
+                AudioManager.instance.PlaySfx(magicSound);
+                Vector2 dir = transform.position;
                     Vector2 dirProjectil = Vector2.zero;
                     if (transform.eulerAngles == Vector3.zero) dir.x += 1;
                     else dir.x -= 1;
@@ -140,6 +162,7 @@ public class PJController : MonoBehaviour
             }
             else
             {
+                AudioManager.instance.PlaySfx(noManaSound);
                 lvlManager.ShackManabar();
             }
         }
@@ -184,6 +207,7 @@ public class PJController : MonoBehaviour
                if (Input.GetButtonDown("Poti"))
         {
             if (GameManager.instance.gameData.PotionCount <= 0) return;
+            AudioManager.instance.PlaySfx(drinkPotionSound);
             healParticules.Play();
             if (GameManager.instance.gameData.Life+4 >=GameManager.instance.gameData.MaxLife)
             {
@@ -207,6 +231,7 @@ public class PJController : MonoBehaviour
             canAttack = false;
             rb.linearVelocityX =0;
             animator.SetTrigger("HardAttack");
+            AudioManager.instance.PlaySfx(hardAttackSound);
             canMove =  false;
         }
     }
@@ -241,21 +266,27 @@ public class PJController : MonoBehaviour
     private void jump()
     {
         if (!canMove) return;
+        bool wasGrounded = IsGrounded;
         bool touching = false;
         Collider2D[] temp = Physics2D.OverlapCircleAll(transform.position, 0.05f);
         for (int i=0; i<temp.Length; i++)
         {
             if (temp[i].tag == "ground")
             {
+
                 touching = true;
                 break;
             }
         }
         IsGrounded = touching && rb.linearVelocityY <= 0.01f;
+        if (!wasGrounded && IsGrounded)  
+        {
+            AudioManager.instance.PlaySfx(stepSounds[UnityEngine.Random.Range(0, stepSounds.Length)]);
+        }
         if (Input.GetButtonDown("Jump") && jumpCount < GameManager.instance.gameData.MaxJump&& comboCount == 0)
         { 
             rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            
+            AudioManager.instance.PlaySfx(jumpSound);
             animator.SetBool("jump", true);
             IsGrounded = false;
             jumpCount++;
@@ -293,8 +324,8 @@ public class PJController : MonoBehaviour
             canAttack = false;
             TimerPas = 0;
             comboCount = Mathf.Clamp(comboCount + 1, 0, 2);
-            
-            
+            AudioManager.instance.PlaySfx(comboCount == 1 ? attack1Sound : attack2Sound);
+
             animator.SetInteger("Combo", comboCount);
         }
     }
@@ -322,6 +353,7 @@ public class PJController : MonoBehaviour
     {
         if (other.tag == "Enemy")
         {
+
             print("Golpeado a enemigo");
 
             Vector3 direccion = (transform.position - other.transform.position).normalized;
@@ -347,7 +379,8 @@ public class PJController : MonoBehaviour
             {
                 print("GameOver");
                 animator.SetTrigger("Die");
-                GameManager.instance.gameData.IsDeath = true;
+            AudioManager.instance.PlaySfx(deathSound);
+            GameManager.instance.gameData.IsDeath = true;
                 rb.linearVelocityX = 0;
                 GameObject.Find("LvlManager").GetComponent<LvlManager>().gameOver();
             //Destroy(gameObject);
@@ -355,7 +388,8 @@ public class PJController : MonoBehaviour
             else if(GameManager.instance.gameData.Life > 0)
             {
                 animator.SetTrigger("Hit");
-                comboCount = 0;
+            AudioManager.instance.PlaySfx(hurtSound);
+            comboCount = 0;
                 incokeInmunity();
                 animator.SetInteger("Combo", comboCount);
             }
@@ -372,9 +406,11 @@ public class PJController : MonoBehaviour
             rb.AddForce(transform.right*dashForce,ForceMode2D.Impulse); 
             print(TrailDash == null);
             animator.SetTrigger("Dash");
+            AudioManager.instance.PlaySfx(dashSound);
             StartCoroutine(dashColdTime());
         }
     }
+
 
     IEnumerator Dash()
     {
@@ -383,6 +419,22 @@ public class PJController : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         TrailDash.emitting = false;
         IsDashing = false;
+    }
+
+    private void Footsteps()
+    {
+        if (!IsGrounded || !canMove || Mathf.Abs(rb.linearVelocityX) < 0.5f)
+        {
+            stepTimer = 0;
+            return;
+        }
+
+        stepTimer -= Time.deltaTime;
+        if (stepTimer <= 0 && stepSounds.Length > 0)
+        {
+            AudioManager.instance.PlaySfx(stepSounds[UnityEngine.Random.Range(0, stepSounds.Length)]);
+            stepTimer = stepInterval;
+        }
     }
 
     public void CanMove(bool _canMove = true)

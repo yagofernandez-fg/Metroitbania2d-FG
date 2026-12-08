@@ -3,22 +3,27 @@ using UnityEngine;
 
 public class Currency : MonoBehaviour
 {
-    [SerializeField] private float transitionSpeed = .2f;
+    [SerializeField] private float flyDuration = 0.5f;
     [SerializeField] private int currencyValue = 1;
-    private Vector2 PJPos;
-
-    private bool IsOsciling = true;
-
 
     [SerializeField] private float min = 0.5f;
     [SerializeField] private float max = 2f;
     [SerializeField] private float velo = 2f;
 
+    [SerializeField] private AudioClip getCoin;
+
+    private bool IsOsciling = true;
     private Vector3 posicionInicial;
+
+    private static RectTransform currencyIcon;
+    private static Camera cam;
 
     void Start()
     {
         posicionInicial = transform.position;
+
+        currencyIcon = GameObject.Find("Currency").GetComponent<RectTransform>();
+        cam = Camera.main;
     }
 
     void Update()
@@ -31,39 +36,46 @@ public class Currency : MonoBehaviour
         transform.position += Vector3.up * velo * Time.deltaTime;
     }
 
-
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player"))
-        {
-            IsOsciling = false;
-            GetComponent<Collider2D>().enabled = false;
-            PJPos = collision.transform.position;
-            StartCoroutine(GetCoin());
-        }
+        if (!collision.CompareTag("Player")) return;
+
+        AudioManager.instance.PlaySfx(getCoin);
+        IsOsciling = false;
+        GetComponent<Collider2D>().enabled = false;
+        StartCoroutine(GetCoin());
+    }
+
+    private Vector3 GetTargetWorldPos()
+    {
+        Vector3 screenPos = currencyIcon.position;
+        screenPos.z = Mathf.Abs(cam.transform.position.z - transform.position.z);
+        Vector3 world = cam.ScreenToWorldPoint(screenPos);// :) increible
+        world.z = transform.position.z;
+        return world;
     }
 
     private IEnumerator GetCoin()
     {
-        Vector2 TargetPos = new Vector2(PJPos.x-6, PJPos.y+4);
-        float elapse = 0;
-        while (elapse < transitionSpeed)
+        Vector3 startPos = transform.position;
+        float t = 0f;
+
+        while (t < 1f)
         {
-            elapse += Time.deltaTime;
-            transform.position = Vector3.Lerp(transform.position, TargetPos, Time.deltaTime*10);
+            t += Time.deltaTime / flyDuration;
+            float eased = t * t;
+
+            transform.position = Vector3.Lerp(startPos, GetTargetWorldPos(), eased);
             yield return null;
         }
-        transform.position = TargetPos;
-        collectCoin();
+
+        CollectCoin();
     }
 
-    private void collectCoin()
+    private void CollectCoin()
     {
         GameManager.instance.gameData.Currency += currencyValue;
         GameObject.Find("LvlManager").GetComponent<LvlManager>().UpdateCurrencyCount();
         Destroy(gameObject);
     }
-
-
-
 }

@@ -184,6 +184,8 @@ MonoBehaviour:
   ImpulseForce: 700
   rb: {fileID: 6371062935260996720}
   dmg: 3
+  launchSound: {fileID: 8300000, guid: 865efbb07a83bab44a7de1ea02cc886b, type: 3}
+  stickSound: {fileID: 8300000, guid: 77cef32313c0ded4e8146d607a5b05c5, type: 3}
 --- !u!114 &5358809314282072196
 MonoBehaviour:
   m_ObjectHideFlags: 0

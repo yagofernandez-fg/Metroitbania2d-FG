@@ -3,27 +3,35 @@ using UnityEngine;
 public class ParalaxEffect : MonoBehaviour
 {
     private Transform cameraTransform;
-    [SerializeField] private float porcentaje;
-    private Vector3 previosPosition;
+    private Vector3 startPosition;
+    private Vector3 startCameraPosition;
 
-    [SerializeField] private float yMin; // hasta donde puede bajar
-    [SerializeField] private float yMax; // hasta donde puede subir
+    [SerializeField] private float porcentaje = 0.5f;    
+    [SerializeField] private float alturaLimite = 10f;   
+
+    [SerializeField, Range(0f, 1f)] private float seguimientoSobreLimite = 1f;
 
     private void Start()
     {
         cameraTransform = Camera.main.transform;
-        previosPosition = cameraTransform.position; // evita el salto del primer frame
+        startPosition = transform.position;
+        startCameraPosition = cameraTransform.position;
     }
 
     public void UpdateParalaxEffect()
     {
-        Vector3 deltaPosition = cameraTransform.position - previosPosition;
+        Vector3 camPos = cameraTransform.position;
 
-        transform.Translate(deltaPosition * porcentaje, Space.World);
+        float offsetX = (camPos.x - startCameraPosition.x) * porcentaje;
 
-        float clampedY = Mathf.Clamp(transform.position.y, yMin, yMax);
-        transform.position = new Vector3(transform.position.x, clampedY, 0);
+        float tramoParalax = Mathf.Min(camPos.y, alturaLimite) - startCameraPosition.y;
+        float tramoSobreLimite = Mathf.Max(0f, camPos.y - alturaLimite);
+        float offsetY = tramoParalax * porcentaje + tramoSobreLimite * seguimientoSobreLimite;
 
-        previosPosition = cameraTransform.position;
+        transform.position = new Vector3(
+            startPosition.x + offsetX,
+            startPosition.y + offsetY,
+            startPosition.z
+        );
     }
 }

@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GemaHability
   GemaType: 3
-  Menssage: Hola
+  Menssage: Has Desbloqueado el Dash
 --- !u!61 &3235605257675427256
 BoxCollider2D:
   m_ObjectHideFlags: 0

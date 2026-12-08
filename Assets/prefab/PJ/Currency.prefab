@@ -112,6 +112,7 @@ MonoBehaviour:
   min: 0.2
   max: 0.3
   velo: 0.2
+  getCoin: {fileID: 8300000, guid: ae4ea6322ed9a35488ae9a9edc609aa4, type: 3}
 --- !u!58 &2661154755417520154
 CircleCollider2D:
   m_ObjectHideFlags: 0

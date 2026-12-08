@@ -2431,11 +2431,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7790234350759557578, guid: b511275c8dfe41e4998467e8de2aa20b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.84
+      value: -9.8
       objectReference: {fileID: 0}
     - target: {fileID: 7790234350759557578, guid: b511275c8dfe41e4998467e8de2aa20b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -11.61
+      value: -11.8
       objectReference: {fileID: 0}
     - target: {fileID: 7790234350759557578, guid: b511275c8dfe41e4998467e8de2aa20b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4638,7 +4638,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 125
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
@@ -4879,8 +4879,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 816942142028057071, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 13.23218
+      objectReference: {fileID: 0}
+    - target: {fileID: 816942142028057071, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -9.4
+      value: -10.7031
       objectReference: {fileID: 0}
     - target: {fileID: 969363315580875965, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: m_Name
@@ -4892,11 +4896,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3538188748994333462, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMin
-      value: -25
+      value: -35
       objectReference: {fileID: 0}
     - target: {fileID: 3538188748994333462, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: YLimit
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3538188748994333462, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
+      propertyPath: alturaLimite
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5764884564833347004, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4904,7 +4912,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5764884564833347004, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 34.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5764884564833347004, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4942,17 +4950,25 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -3.1302
       objectReference: {fileID: 0}
+    - target: {fileID: 6053285437861622769, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.4
+      objectReference: {fileID: 0}
     - target: {fileID: 6543819198474966276, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMax
       value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 6543819198474966276, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMin
-      value: -25
+      value: -35
       objectReference: {fileID: 0}
     - target: {fileID: 6543819198474966276, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: YLimit
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 6543819198474966276, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
+      propertyPath: alturaLimite
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7121512857821008601, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMax
@@ -4960,23 +4976,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7121512857821008601, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMin
-      value: -25
+      value: -35
       objectReference: {fileID: 0}
     - target: {fileID: 7121512857821008601, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: YLimit
       value: 25
       objectReference: {fileID: 0}
+    - target: {fileID: 7121512857821008601, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
+      propertyPath: alturaLimite
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7281922502778723736, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMax
       value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 7281922502778723736, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMin
-      value: -25
+      value: -35
       objectReference: {fileID: 0}
     - target: {fileID: 7281922502778723736, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: YLimit
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7281922502778723736, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
+      propertyPath: alturaLimite
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7332412563087120338, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMax
@@ -4984,11 +5008,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7332412563087120338, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMin
-      value: -25
+      value: -35
       objectReference: {fileID: 0}
     - target: {fileID: 7332412563087120338, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: YLimit
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7332412563087120338, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
+      propertyPath: alturaLimite
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7981497887525071200, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMax
@@ -4996,11 +5024,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7981497887525071200, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: yMin
-      value: -25
+      value: -35
       objectReference: {fileID: 0}
     - target: {fileID: 7981497887525071200, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: YLimit
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7981497887525071200, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
+      propertyPath: alturaLimite
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8519867054904352539, guid: 64d937ba8b46bb040a87bf6d7a640379, type: 3}
       propertyPath: m_Size.x
@@ -5203,7 +5235,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 125
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
@@ -69278,7 +69310,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 125
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
@@ -72090,7 +72122,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 125
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
@@ -134921,7 +134953,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 125
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
@@ -137659,7 +137691,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -140354,7 +140386,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 125
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1
@@ -150411,6 +150443,8 @@ MonoBehaviour:
   BarLife: {fileID: 1474988230}
   BarMana: {fileID: 1474988228}
   LvlMusic: {fileID: 8300000, guid: 4915f5c678548b742a0f3d649342a13c, type: 3}
+  MenuMusic: {fileID: 8300000, guid: c3a1c8c599968fc468c73d31a80acb3a, type: 3}
+  Ambiente: {fileID: 0}
 --- !u!4 &1799480888
 Transform:
   m_ObjectHideFlags: 0
@@ -152681,7 +152715,7 @@ PlatformEffector2D:
   m_RotationalOffset: 0
   m_UseOneWay: 1
   m_UseOneWayGrouping: 0
-  m_SurfaceArc: 180
+  m_SurfaceArc: 125
   m_UseSideFriction: 0
   m_UseSideBounce: 0
   m_SideArc: 1

@@ -22,17 +22,35 @@ public class MerchantScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textoQuest;
     [SerializeField] private string questText,questGetedText,questCompleted;
 
+    [Header("Sonidos")]
+    [SerializeField] private AudioClip buySound;
+    [SerializeField] private AudioClip errorSound;
+    [SerializeField] private AudioClip lockedSound;
+    private int baseDamageCost, baseDefenceCost;
+
+
     private bool PrimeraVez = false;
     private void Start()
     {
-        print(Islocked);
         damageTextCost.text = damegeCost.ToString();
         defenceTextCost.text = defenceCost.ToString();
         defenceInitPos = DefencePanel.transform.position;
         attackInitPos = attackPanel.transform.position;
         attackLockInitPos = attackLock.transform.position;
         defenceLockInitPos = DefenceLock.transform.position;
-        
+
+        baseDamageCost = damegeCost;
+        baseDefenceCost = defenceCost;
+
+        // Recalcular el precio según las compras ya hechas
+        damegeCost = baseDamageCost;
+        for (int i = 1; i <= GameManager.instance.gameData.TimesBuyAttack; i++)
+            damegeCost *= i;
+
+        defenceCost = baseDefenceCost;
+        for (int i = 1; i <= GameManager.instance.gameData.TimesBuyDefence; i++)
+            defenceCost *= i;
+
         UpdateUI();
         
         if (!Islocked)
@@ -60,14 +78,18 @@ public class MerchantScript : MonoBehaviour
     {
         if (Islocked)
         {
+            AudioManager.instance.PlaySfx(lockedSound);
             StartCoroutine(ShackeObject(attackLock,attackLockInitPos));
             giveQuest();
             return;
         }
         if (GameManager.instance.gameData.Currency >= damegeCost)
         {
+            AudioManager.instance.PlaySfx(buySound);
             GameManager.instance.gameData.Currency -= damegeCost;
             GameManager.instance.gameData.Dmg += 1;
+            GameManager.instance.gameData.TimesBuyAttack++;
+            damegeCost *= GameManager.instance.gameData.TimesBuyAttack;
 
             GameObject.Find("LvlManager").GetComponent<LvlManager>().UpdateCurrencyCount();
 
@@ -76,6 +98,7 @@ public class MerchantScript : MonoBehaviour
         }
         else
         {
+            AudioManager.instance.PlaySfx(errorSound);
             StartCoroutine(ShackeObject(attackPanel,attackInitPos));
             StartCoroutine(Flash(attackPanel,FlashBadColor));
         }
@@ -85,15 +108,19 @@ public class MerchantScript : MonoBehaviour
     {
         if (Islocked)
         {
+            AudioManager.instance.PlaySfx(lockedSound);
             StartCoroutine(ShackeObject(DefenceLock,defenceLockInitPos));
             giveQuest();
             return;
         }
-        if (GameManager.instance.gameData.Currency >= damegeCost)
+        if (GameManager.instance.gameData.Currency >= defenceCost)
         {
+            AudioManager.instance.PlaySfx(buySound);
             GameManager.instance.gameData.Currency -= defenceCost;
             GameManager.instance.gameData.MaxLife += 3;
             GameManager.instance.gameData.Life += 3;
+            GameManager.instance.gameData.TimesBuyDefence++;
+            defenceCost *= GameManager.instance.gameData.TimesBuyDefence;
 
             GameObject.Find("LvlManager").GetComponent<LvlManager>().UpdateCurrencyCount();
 
@@ -102,6 +129,7 @@ public class MerchantScript : MonoBehaviour
         }
         else
         {
+            AudioManager.instance.PlaySfx(errorSound);
             StartCoroutine(ShackeObject(DefencePanel,defenceInitPos));
             StartCoroutine(Flash(DefencePanel,FlashBadColor));
         }
