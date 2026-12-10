@@ -36,18 +36,18 @@ public class Embestidor : EnemyController
         while (t < chargeDuration)
         {
             if (IsDead) break;
-            //if (IsKnockback) break;
+            if (IsKnockback) break;
             if (isHitWall) break;
 
             rb.linearVelocityX = dir * chargeSpeed;
-            anim.SetBool("run", true);  
+            anim.SetBool("Attack", true);  
 
             t += Time.fixedDeltaTime;
             yield return new WaitForFixedUpdate();
         }
 
         rb.linearVelocityX = 0;
-        anim.SetBool("run", false);
+        anim.SetBool("Attack", false);
 
         t = 0f;
         while (t < recoveryTime)

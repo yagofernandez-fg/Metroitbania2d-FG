@@ -161,6 +161,8 @@ MonoBehaviour:
   BarLife: {fileID: 944638152}
   BarMana: {fileID: 944638150}
   LvlMusic: {fileID: 8300000, guid: a66578010b9723442baa969933e5b892, type: 3}
+  MenuMusic: {fileID: 0}
+  Ambiente: {fileID: 0}
 --- !u!4 &100322326
 Transform:
   m_ObjectHideFlags: 0
@@ -222,8 +224,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 1
-  yMin: 0
-  yMax: 0
+  alturaLimite: 10
+  seguimientoSobreLimite: 1
 --- !u!212 &128258097
 SpriteRenderer:
   serializedVersion: 3
@@ -503,7 +505,7 @@ TilemapRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 10
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -1095,8 +1097,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.85
-  yMin: 0
-  yMax: 0
+  alturaLimite: 10
+  seguimientoSobreLimite: 1
 --- !u!212 &627384178
 SpriteRenderer:
   serializedVersion: 3
@@ -1888,8 +1890,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.65
-  yMin: 0
-  yMax: 0
+  alturaLimite: 10
+  seguimientoSobreLimite: 1
 --- !u!212 &1016613447
 SpriteRenderer:
   serializedVersion: 3
@@ -2197,8 +2199,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.2
-  yMin: 0
-  yMax: 0
+  alturaLimite: 10
+  seguimientoSobreLimite: 1
 --- !u!212 &1070908945
 SpriteRenderer:
   serializedVersion: 3
@@ -5582,8 +5584,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.35
-  yMin: 0
-  yMax: 0
+  alturaLimite: 10
+  seguimientoSobreLimite: 1
 --- !u!212 &1345210759
 SpriteRenderer:
   serializedVersion: 3
@@ -5690,8 +5692,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParalaxEffect
   porcentaje: 0.45
-  yMin: 0
-  yMax: 0
+  alturaLimite: 10
+  seguimientoSobreLimite: 1
 --- !u!212 &1431398472
 SpriteRenderer:
   serializedVersion: 3
@@ -6023,7 +6025,7 @@ GameObject:
   - component: {fileID: 1664470265}
   - component: {fileID: 1664470264}
   - component: {fileID: 1664470266}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Bas
   m_TagString: ground
   m_Icon: {fileID: 0}

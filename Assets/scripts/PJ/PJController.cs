@@ -6,9 +6,28 @@ using static Unity.Burst.Intrinsics.X86.Avx;
 
 public class PJController : MonoBehaviour
 {
-    [SerializeField] private float jumpForce;
+    [Header("Movimiento")]
+    [SerializeField] private float runMaxSpeed = 8f;
+    [SerializeField] private float groundAccel = 60f;
+    [SerializeField] private float groundDecel = 70f;
+    [SerializeField] private float airAccel = 40f;
+    [SerializeField] private float airDecel = 30f;
+
+    [SerializeField] private float runAccelAmount;
+    [SerializeField] private float runDeccelAmount;
+
+    private float coyoteCounter;
+    private float jumpBufferCounter;
     [SerializeField] private float inmunityTime;
     [SerializeField] private AnimationCurve inmunityCurve;
+    [Header("Salto")]
+
+    [SerializeField] private float jumpForce;
+    [SerializeField] private float coyoteTime = 0.1f;
+    [SerializeField] private float jumpBufferTime = 0.1f;
+    [SerializeField] private float fallGravityMultiplier = 1.8f;
+    [SerializeField] private float maxFallSpeed = 18f;
+    [SerializeField] private float jumpCutMultiplier = 0.5f;
     private Rigidbody2D rb;
     private float NormalGravity;
     private Animator animator;
@@ -17,13 +36,11 @@ public class PJController : MonoBehaviour
     private bool IsGrounded;
     private bool IsDashing;
     private bool CanDash= true;
-    [SerializeField]private float runMaxSpeed;
-    [SerializeField]private float runAccelAmount;
-    [SerializeField]private float runDeccelAmount;
     [SerializeField]private float dashForce;
     [SerializeField]private TrailRenderer TrailDash;
-    private float accelRate;
+    //private float accelRate;
     private int comboCount=0;
+    private float moveInput;
 
     [SerializeField] private float attackRate = 0.3f;
     [SerializeField] private GameObject MagicPrefab;
@@ -31,6 +48,10 @@ public class PJController : MonoBehaviour
     [SerializeField] private ParticleSystem healParticules;
 
     [SerializeField] private GameObject LanternPrefab;
+    [Header("Suelo")]
+    [SerializeField] private Transform groundCheck;
+    [SerializeField] private Vector2 groundCheckSize = new Vector2(0.4f, 0.1f);
+    [SerializeField] private LayerMask groundLayer;
 
     [Header("Sonidos")]
     [SerializeField] private AudioClip jumpSound;
@@ -82,10 +103,16 @@ public class PJController : MonoBehaviour
         if (GameManager.instance.gameData.IsDeath || GameManager.instance.Intransition) return;
 
         TimerPas += Time.deltaTime;
+        if (Input.GetButtonDown("Jump")) jumpBufferCounter = jumpBufferTime;
+        else jumpBufferCounter -= Time.deltaTime;
         if (!IsDashing)
         {
             move();
+            CheckGround();
             jump();
+            ReadMoveInput();
+            Flip();
+            UpdateRunAnimation();
 
             Footsteps();
         }
@@ -126,6 +153,44 @@ public class PJController : MonoBehaviour
         }
             DrinckPoti();
 
+    }
+    private void CheckGround()
+    {
+        bool wasGrounded = IsGrounded;
+
+        bool touching = Physics2D.OverlapBox(groundCheck.position, groundCheckSize, 0f, groundLayer);
+        IsGrounded = touching && rb.linearVelocityY <= 0.01f;
+        if (IsGrounded)
+        {
+            coyoteCounter = coyoteTime;
+        }
+        else
+        {
+            coyoteCounter -= Time.deltaTime;
+        }
+
+        if (!wasGrounded && IsGrounded && stepSounds.Length > 0)
+        {
+            AudioManager.instance.PlaySfx(stepSounds[UnityEngine.Random.Range(0, stepSounds.Length)]);
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (GameManager.instance.gameData.IsDeath || GameManager.instance.Intransition) return;
+        ApplyGravity();
+        if (IsDashing || !canMove) return;
+
+        move();
+    }
+    private void ApplyGravity()
+    {
+        if (IsDashing) return;
+
+        rb.gravityScale = rb.linearVelocityY < 0 ? NormalGravity * fallGravityMultiplier : NormalGravity;
+
+        if (rb.linearVelocityY < -maxFallSpeed)
+            rb.linearVelocityY = -maxFallSpeed;
     }
 
     IEnumerator dashColdTime()
@@ -235,81 +300,114 @@ public class PJController : MonoBehaviour
             canMove =  false;
         }
     }
+    private void ReadMoveInput()
+    {
+        moveInput = Input.GetAxisRaw("Horizontal");
+    }
+    private void Flip()
+    {
+        if (!canMove || comboCount > 0 || moveInput == 0) return;
+        transform.eulerAngles = moveInput > 0 ? Vector3.zero : new Vector3(0, 180, 0);
+    }
+    private void UpdateRunAnimation()
+    {
+        animator.SetBool("run", canMove && comboCount == 0 && moveInput != 0);
+    }
+    //private void move()
+    //{
+    //    if(!canMove) return;
+    //    float x = Input.GetAxis("Horizontal");
+    //    if (comboCount > 0) x = 0;
 
+    //    float targetSpeed = x * runMaxSpeed;
+    //    targetSpeed = Mathf.Lerp(rb.linearVelocityX, targetSpeed, 1);
+    //    accelRate = (Mathf.Abs(targetSpeed) > 0.01f) ? runAccelAmount : runDeccelAmount;
+    //    float speedDif = targetSpeed - rb.linearVelocityX;
+
+    //    float movement = speedDif * accelRate;
+
+    //    rb.AddForce(movement * Vector2.right, ForceMode2D.Force);
+    //    //rb.linearVelocityX = x * speed;
+    //    if (x != 0)
+    //    {
+    //        animator.SetBool("run", true);
+    //        if (x > 0 && comboCount <= 0) transform.eulerAngles = Vector3.zero;
+    //        else if (x < 0 && comboCount <= 0) transform.eulerAngles = new Vector3(0, 180,0);
+    //    }
+    //    else
+    //    {
+    //        animator.SetBool("run", false);
+    //    }
+    //}
     private void move()
     {
-        if(!canMove) return;
-        float x = Input.GetAxis("Horizontal");
-        if (comboCount > 0) x = 0;
+        float targetSpeed;
 
-        float targetSpeed = x * runMaxSpeed;
-        targetSpeed = Mathf.Lerp(rb.linearVelocityX, targetSpeed, 1);
-        accelRate = (Mathf.Abs(targetSpeed) > 0.01f) ? runAccelAmount : runDeccelAmount;
-        float speedDif = targetSpeed - rb.linearVelocityX;
-
-        float movement = speedDif * accelRate;
-
-        rb.AddForce(movement * Vector2.right, ForceMode2D.Force);
-        //rb.linearVelocityX = x * speed;
-        if (x != 0)
+        if (comboCount > 0)
         {
-            animator.SetBool("run", true);
-            if (x > 0 && comboCount <= 0) transform.eulerAngles = Vector3.zero;
-            else if (x < 0 && comboCount <= 0) transform.eulerAngles = new Vector3(0, 180,0);
+            targetSpeed = 0;
         }
         else
         {
-            animator.SetBool("run", false);
+            targetSpeed = moveInput * runMaxSpeed;
         }
+
+        float rate;
+
+        if (Mathf.Abs(targetSpeed) > 0.01f)
+        {
+            rate = runAccelAmount;
+        }
+        else
+        {
+            rate = runDeccelAmount;
+        }
+
+        rb.linearVelocityX = Mathf.MoveTowards(rb.linearVelocityX, targetSpeed, rate * Time.fixedDeltaTime);
     }
 
     private void jump()
     {
         if (!canMove) return;
-        bool wasGrounded = IsGrounded;
-        bool touching = false;
-        Collider2D[] temp = Physics2D.OverlapCircleAll(transform.position, 0.05f);
-        for (int i=0; i<temp.Length; i++)
-        {
-            if (temp[i].tag == "ground")
-            {
 
-                touching = true;
-                break;
-            }
-        }
-        IsGrounded = touching && rb.linearVelocityY <= 0.01f;
-        if (!wasGrounded && IsGrounded)  
+        if (jumpBufferCounter > 0 && comboCount == 0)
         {
-            AudioManager.instance.PlaySfx(stepSounds[UnityEngine.Random.Range(0, stepSounds.Length)]);
-        }
-        if (Input.GetButtonDown("Jump") && jumpCount < GameManager.instance.gameData.MaxJump&& comboCount == 0)
-        { 
-            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            AudioManager.instance.PlaySfx(jumpSound);
-            animator.SetBool("jump", true);
-            IsGrounded = false;
-            jumpCount++;
+            bool groundJump = coyoteCounter > 0;
+            bool airJump = jumpCount < GameManager.instance.gameData.MaxJump;
+
+            if (groundJump || airJump)
+            {
+                rb.linearVelocityY = jumpForce;
+                AudioManager.instance.PlaySfx(jumpSound);
+                animator.SetBool("jump", true);
+                IsGrounded = false;
+                if(groundJump)
+                {
+                    jumpCount = 1;
+                }
+                else
+                {
+                    jumpCount++;
+                }
+                coyoteCounter = 0;
+                jumpBufferCounter = 0;
+            }
         }
 
         if (Input.GetButtonUp("Jump") && !IsGrounded && rb.linearVelocityY > 0)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocityX, rb.linearVelocityY * .5f);
+            rb.linearVelocityY *= jumpCutMultiplier;
         }
+        if (coyoteCounter <= 0 && jumpCount == 0) jumpCount = 1;
 
         if (IsGrounded)
         {
             animator.SetBool("jump", false);
             animator.SetBool("falling", false);
             jumpCount = 0;
-            
         }
         else
         {
-            if (jumpCount == 0)// se a caido
-            {
-                jumpCount ++;
-            }
             animator.SetBool("falling", true);
         }
     }
@@ -379,6 +477,9 @@ public class PJController : MonoBehaviour
             {
                 print("GameOver");
                 animator.SetTrigger("Die");
+                
+            rb.bodyType = RigidbodyType2D.Static;
+
             AudioManager.instance.PlaySfx(deathSound);
             GameManager.instance.gameData.IsDeath = true;
                 rb.linearVelocityX = 0;

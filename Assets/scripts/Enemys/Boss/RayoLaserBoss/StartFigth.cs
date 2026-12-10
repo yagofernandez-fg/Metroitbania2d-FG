@@ -10,7 +10,7 @@ public class StartFigth : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            AudioManager.instance.PlayMusic(BossMusic, false, 1f, 0.4f);
+            AudioManager.instance.PlayMusic(BossMusic, false, 1f, 0.6f);
             boss.StartFight();
             Destroy(gameObject);
         }
