@@ -46,7 +46,7 @@ public class GameData
         this.mana = 5;
         this.maxMana = 5;
         this.maxJump = 1;
-        this.dmg = 2;
+        this.dmg = 1.5f;
         this.currency = 0;
         Sceneloc = "StartLvl";
     }

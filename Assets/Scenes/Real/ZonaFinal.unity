@@ -6251,6 +6251,10 @@ PrefabInstance:
       propertyPath: m_Offset.x
       value: 5.276249
       objectReference: {fileID: 0}
+    - target: {fileID: 7240509739497922208, guid: 61ddaee32827baf47afd3aef96d9f26e, type: 3}
+      propertyPath: damege
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7621690972084525525, guid: 61ddaee32827baf47afd3aef96d9f26e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 32.62
@@ -70326,7 +70330,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: Life
-      value: 200
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 3943176458142097612, guid: 10ec1fbf7444acf4a9204fb88f71e978, type: 3}
       propertyPath: Damage

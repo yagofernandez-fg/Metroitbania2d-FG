@@ -142,7 +142,7 @@ public class EnemyController : MonoBehaviour
         spawnCurrency();
     }
 
-    protected void Attack()
+    protected virtual void Attack()
     {
         if (!GameManager.instance.gameData.IsDeath)
         {

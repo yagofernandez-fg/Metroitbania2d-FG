@@ -3158,8 +3158,6 @@ MonoBehaviour:
   runMaxSpeed: 6
   groundAccel: 60
   groundDecel: 70
-  airAccel: 40
-  airDecel: 30
   runAccelAmount: 60
   runDeccelAmount: 30
   inmunityTime: 2
@@ -3232,7 +3230,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  jumpForce: 7
+  jumpForce: 8
   coyoteTime: 0.1
   jumpBufferTime: 0.05
   fallGravityMultiplier: 2

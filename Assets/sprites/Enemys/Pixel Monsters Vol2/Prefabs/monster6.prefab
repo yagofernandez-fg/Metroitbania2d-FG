@@ -132,6 +132,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Escupidor
   projectilePrefab: {fileID: 535097668750120074, guid: 7fe431c62595c284eb770b6749504e54, type: 3}
   firePoint: {fileID: 0}
+  attackCooldown: 1
+  escupirSound: {fileID: 8300000, guid: 5be0b917aeda99844a8db21200d2aa11, type: 3}
 --- !u!61 &6157484221116878872
 BoxCollider2D:
   m_ObjectHideFlags: 0

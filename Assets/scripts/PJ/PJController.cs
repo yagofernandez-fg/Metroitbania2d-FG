@@ -10,8 +10,6 @@ public class PJController : MonoBehaviour
     [SerializeField] private float runMaxSpeed = 8f;
     [SerializeField] private float groundAccel = 60f;
     [SerializeField] private float groundDecel = 70f;
-    [SerializeField] private float airAccel = 40f;
-    [SerializeField] private float airDecel = 30f;
 
     [SerializeField] private float runAccelAmount;
     [SerializeField] private float runDeccelAmount;
@@ -269,7 +267,7 @@ public class PJController : MonoBehaviour
 
     private void DrinckPoti()
     {
-               if (Input.GetButtonDown("Poti"))
+        if (Input.GetButtonDown("Poti"))
         {
             if (GameManager.instance.gameData.PotionCount <= 0) return;
             AudioManager.instance.PlaySfx(drinkPotionSound);
@@ -278,7 +276,7 @@ public class PJController : MonoBehaviour
             {
                 GameManager.instance.gameData.Life = GameManager.instance.gameData.MaxLife;
             }
-            else GameManager.instance.gameData.Life += 4;
+            else GameManager.instance.gameData.Life += GameManager.instance.gameData.MaxLife*0.40f;
 
             GameManager.instance.gameData.PotionCount--;
 
@@ -290,14 +288,14 @@ public class PJController : MonoBehaviour
     private void hardAttack()
     {
         if (Input.GetButtonDown("HardAttck"))
-        {
+        {            
+            canMove = false;
+            canAttack = false;
             isHardWeapon = true;
             TimerPas = 0;
-            canAttack = false;
             rb.linearVelocityX =0;
             animator.SetTrigger("HardAttack");
             AudioManager.instance.PlaySfx(hardAttackSound);
-            canMove =  false;
         }
     }
     private void ReadMoveInput()
@@ -341,6 +339,7 @@ public class PJController : MonoBehaviour
     //}
     private void move()
     {
+        if (!canMove) return;
         float targetSpeed;
 
         if (comboCount > 0)

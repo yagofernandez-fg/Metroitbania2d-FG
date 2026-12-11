@@ -58,15 +58,13 @@ public class AudioManager : MonoBehaviour
         AudioSource current = isMusicSource1Active ? musicSource : musicSource2;
         AudioSource next = isMusicSource1Active ? musicSource2 : musicSource;
 
-        // Evita reiniciar si ya suena la misma canción
         if (current.isPlaying && current.clip == clip) return;
 
         if (fadeCoroutine != null)
         {
             StopCoroutine(fadeCoroutine);
             fadeCoroutine = null;
-            // Deja todo limpio antes de iniciar un nuevo fade
-            current.volume = 1f;
+            current.volume = volumen;
             next.Stop();
             next.volume = 0f;
         }
@@ -78,7 +76,7 @@ public class AudioManager : MonoBehaviour
             next.volume = 0f;
             next.Play();
 
-            fadeCoroutine = StartCoroutine(CrossFade(current, next, fadeTime));
+            fadeCoroutine = StartCoroutine(CrossFade(current, next, fadeTime, volumen));
             isMusicSource1Active = !isMusicSource1Active;
         }
         else
@@ -110,26 +108,27 @@ public class AudioManager : MonoBehaviour
         musicSource2.volume = 1f;
     }
 
-    private IEnumerator CrossFade(AudioSource from, AudioSource to, float time)
+    private IEnumerator CrossFade(AudioSource from, AudioSource to, float time, float targetVolume)
     {
         float elapsed = 0f;
         time = Mathf.Max(time, 0.01f);
+        float startVolume = from.volume; 
 
         while (elapsed < time)
         {
             elapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(elapsed / time);
 
-            from.volume = Mathf.Lerp(1f, 0f, t);
-            to.volume = Mathf.Lerp(0f, 1f, t);
+            from.volume = Mathf.Lerp(startVolume, 0f, t);
+            to.volume = Mathf.Lerp(0f, targetVolume, t);
 
             yield return null;
         }
 
         from.Stop();
         from.clip = null;
-        from.volume = 1f;
-        to.volume = 1f;
+        from.volume = 0f;
+        to.volume = targetVolume;
 
         fadeCoroutine = null;
     }
@@ -168,8 +167,6 @@ public class AudioManager : MonoBehaviour
                 return;
             }
         }
-
-        // Si todos están ocupados, reutiliza el primero
         sfxSources[0].Stop();
         sfxSources[0].clip = clip;
         sfxSources[0].volume = volume;

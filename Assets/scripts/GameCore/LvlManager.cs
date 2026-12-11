@@ -126,7 +126,7 @@ public class LvlManager : MonoBehaviour
     public void MainMenuButton()
     {
         Time.timeScale = 1;
-        AudioManager.instance.PlayMusic(MenuMusic, true, 1f, 0.3f);
+        AudioManager.instance.PlayMusic(MenuMusic, true, 1f, 0.2f);
         SceneController.instance.NextZone("MainMenu");
     }
     public void QuitGame()

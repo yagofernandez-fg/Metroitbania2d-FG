@@ -40,7 +40,7 @@ public class Currency : MonoBehaviour
     {
         if (!collision.CompareTag("Player")) return;
 
-        AudioManager.instance.PlaySfx(getCoin);
+        AudioManager.instance.PlaySfx(getCoin,0.5f);
         IsOsciling = false;
         GetComponent<Collider2D>().enabled = false;
         StartCoroutine(GetCoin());

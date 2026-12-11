@@ -8,6 +8,8 @@ public class Escupidor : MonoBehaviour
     [SerializeField] private Transform firePoint;
     [SerializeField] private float attackCooldown = 1f;
     
+    [SerializeField] private AudioClip escupirSound;
+    
 
     private bool InRange = false;
     private Animator anim;
@@ -25,6 +27,7 @@ public class Escupidor : MonoBehaviour
             if (InRange)
             {
                 anim.SetTrigger("Attack");
+                AudioManager.instance.PlaySfx(escupirSound,0.5f);
                 Instantiate(projectilePrefab, firePoint.position, firePoint.rotation);
                 yield return new WaitForSeconds(attackCooldown);
             }

@@ -57,7 +57,7 @@ MonoBehaviour:
     maxMana: 10
     maxJump: 2
     hasDash: 0
-    dmg: 1
+    dmg: 1.5
     magicDmg: 0
     currency: 100
     timesBuyDefence: 0
