@@ -142,7 +142,7 @@ public class rayoLaserBoss : EnemyController
     IEnumerator RayoLaser(Transform SpawnSide , float laserAngle)
     {
         
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(.5f);
         AudioManager.instance.PlaySfx(laserSound);
         laserParticles.Play();
         GameObject laser = Instantiate(LaserPrefab, SpawnSide.position, SpawnSide.rotation);
@@ -171,7 +171,7 @@ public class rayoLaserBoss : EnemyController
     {
         StartCoroutine(WarningLigth(DangerSingsR));
         StartCoroutine(WarningLigth(DangerSingsL));
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(.5f);
         anim.SetBool("Attack",true);
         AudioManager.instance.PlaySfx(chargeSound);
         float t = 0f;
@@ -190,13 +190,13 @@ public class rayoLaserBoss : EnemyController
             StartCoroutine(RayoLaser(LaserSpawn[(int)RandomSide], 75));
             yield return new WaitForSeconds(random);
         }
-        yield return new WaitForSeconds(3f);
+        yield return new WaitForSeconds(2f);
         anim.SetBool("Attack",false);
         ChangeState(RayoBossState.CANSADO);
     }
     IEnumerator BarridoCentro()
     {
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(0.5f);
         AudioManager.instance.PlaySfx(laserSound);
         anim.SetBool("Attack", true);
         StartCoroutine(WarningLigth(DangerSingsC));
@@ -216,7 +216,7 @@ public class rayoLaserBoss : EnemyController
 
     IEnumerator LaserBarrido(Vector3 posicion, float yRotation)
     {
-        yield return new WaitForSeconds(0.5f); // aviso antes de disparar
+        yield return new WaitForSeconds(0.5f); 
         laserParticles.Play();
         GameObject laser = Instantiate(LaserPrefab, posicion, Quaternion.Euler(0, yRotation, anguloInicioBarrido));
 

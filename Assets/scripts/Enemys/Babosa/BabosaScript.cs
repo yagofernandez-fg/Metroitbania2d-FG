@@ -2,27 +2,47 @@ using UnityEngine;
 
 public class BabosaScript : EnemyController
 {
-    [SerializeField] private float force;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private float force = 5f;       
+    [SerializeField] private float jumpForce = 5f;   
+
+    private Transform player;
+    private bool isJumping;
+    private float jumpTime;
+
     void Start()
     {
         base.Start();
+        player = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
-    // Update is called once per frame
     void Update()
     {
+        if (isJumping) return;
+
         base.Update();
     }
 
     protected override void Attack()
     {
-        if (!GameManager.instance.gameData.IsDeath)
+        if (isJumping || GameManager.instance.gameData.IsDeath) return;
+
+        jumpTime = Time.time;
+        isJumping = true;
+
+        float direction = Mathf.Sign(player.position.x - transform.position.x);
+
+        rb.linearVelocity = Vector2.zero;
+        rb.AddForce(new Vector2(direction * force, jumpForce), ForceMode2D.Impulse);
+
+        anim.SetTrigger("attack");
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("ground") && isJumping && Time.time > jumpTime + 0.2f)
         {
-            rb.AddForce((transform.forward + Vector3.up) * force, (ForceMode2D)ForceMode.Impulse);
-            anim.SetTrigger("attack");
-            
+            rb.linearVelocity = Vector2.zero;
+            isJumping = false;
         }
     }
 }

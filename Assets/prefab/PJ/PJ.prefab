@@ -3155,7 +3155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dd8a88bb0dd22540891098bc01971ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PJController
-  runMaxSpeed: 6
+  runMaxSpeed: 5
   groundAccel: 60
   groundDecel: 70
   runAccelAmount: 60

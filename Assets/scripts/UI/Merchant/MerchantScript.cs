@@ -277,7 +277,7 @@ public class MerchantScript : MonoBehaviour
             if (PrimeraVez)
             {
                 PrimeraVez = false;
-                String tmp = "Has desbloqueado el ataque Fuerte, ahora puedes romper paredes";
+                String tmp = "Has desbloqueado el ataque Fuerte, ahora puedes romper paredes, Click derecho";
                 GameObject.Find("LvlManager").GetComponent<LvlManager>().SowMensage(tmp);
             }
         }
